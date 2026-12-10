@@ -6,7 +6,7 @@ projects: []
 prototypes:
   - id: bad-habits
     title: "Bad Habits"
-    audience: "School Game Jam"
+    audience: "Game Jam"
     image: "/ContentFiles/Projects/BadHabits/BadHabits_Thumbnail.png"
     image_alt: "Bad Habits game thumbnail"
     video: "/ContentFiles/Projects/BadHabits/bad-habits-trailer-web.mp4"
