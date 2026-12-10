@@ -1,0 +1,74 @@
+# Add project entries under `projects`; copy and edit a prototype entry below.
+# Use `image` for a still or GIF. Set `video` for a muted, looping card preview.
+# Gallery entries can contain `image` or `video`, optional `poster`, and `alt`.
+projects: []
+
+prototypes:
+  - id: bad-habits
+    title: "Bad Habits"
+    audience: "School Game Jam"
+    image: "/ContentFiles/Projects/BadHabits/BadHabits_Thumbnail.png"
+    image_alt: "Bad Habits game thumbnail"
+    video: "/ContentFiles/Projects/BadHabits/bad-habits-trailer-web.mp4"
+    poster: ""
+    tags:
+      - "Game design"
+      - "Game Development"
+    role: "Game Designer & Developer"
+    year: 2026
+    description: ""
+    gallery:
+      - image: "/ContentFiles/Projects/BadHabits/BadHabits_IngameStart.png"
+        alt: "Bad Habits gameplay at the start"
+      - image: "/ContentFiles/Projects/BadHabits/BadHabits_Smoking.png"
+        alt: "Bad Habits character smoking"
+      - image: "/ContentFiles/Projects/BadHabits/BadHabits_DeathScreenCaught.png"
+        alt: "Bad Habits death screen after being caught"
+      - image: "/ContentFiles/Projects/BadHabits/BadHabits_DeathScreenCrashed.png"
+        alt: "Bad Habits death screen after a crash"
+
+  - id: floor-is-lava
+    title: "The floor is Lava"
+    audience: "School Game Design Project"
+    image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_DeathCrushed.png"
+    image_alt: "The floor is Lava game thumbnail"
+    video: ""
+    poster: ""
+    tags:
+      - "Game design"
+      - "Game Development"
+    role: "Solo Developer"
+    year: 2026
+    description: ""
+    gallery:
+      - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_Start01.png"
+        alt: "The floor is Lava starting area"
+      - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_MidGame01.png"
+        alt: "The floor is Lava mid-game scene"
+      - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_MidGame02.png"
+        alt: "The floor is Lava second mid-game scene"
+      - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_Start02.png"
+        alt: "The floor is Lava alternate starting area"
+      - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_DeathLava.png"
+        alt: "The floor is Lava death screen"
+
+  - id: cave-spelunking
+    title: "Cave Spelunking"
+    audience: "School Game Design Project"
+    image: "/ContentFiles/Projects/CaveSpelunking/CaveSpelunking_InGameStart.png"
+    image_alt: "Cave Spelunking game thumbnail"
+    video: ""
+    poster: ""
+    tags:
+      - "Game design"
+      - "Game Development"
+    role: "Solo Developer"
+    year: 2026
+    description: ""
+    gallery:
+      - image: "/ContentFiles/Projects/CaveSpelunking/CaveSpelunking_Ingame01.png"
+        alt: "Cave Spelunking gameplay scene"
+      - image: "/ContentFiles/Projects/CaveSpelunking/CaveSpelunking_Ingame02.png"
+        alt: "Cave Spelunking second gameplay scene"
+      - image: "/ContentFiles/Projects/CaveSpelunking/CaveSpelunking_Death.png"
+        alt: "Cave Spelunking death screen"

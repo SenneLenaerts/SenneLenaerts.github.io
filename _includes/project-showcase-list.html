@@ -1,0 +1,140 @@
+{% if include.items and include.items.size > 0 %}
+<section class="project-section" id="{{ include.section_id | escape }}">
+	<div class="inner">
+		<header class="major">
+			<h2>{{ include.title | escape }}</h2>
+		</header>
+		<div class="work-gallery">
+			{% for item in include.items %}
+			{% capture dialog_id %}{{ include.item_type | downcase }}-{{ item.id }}{% endcapture %}
+			<article class="work-card">
+				<button class="work-card-trigger" type="button" data-showcase-dialog="{{ dialog_id | escape }}" aria-haspopup="dialog" aria-label="View {{ include.item_type | downcase }}: {{ item.title | escape }}">
+					<span class="work-card-cover">
+						{% if item.video and item.video != "" %}
+							{% if item.image and item.image != "" %}
+							<img class="work-card-thumbnail" src="{{ item.image | relative_url | escape }}" alt="{{ item.image_alt | default: item.title | escape }}" />
+							{% elsif item.poster and item.poster != "" %}
+							<img class="work-card-thumbnail" src="{{ item.poster | relative_url | escape }}" alt="{{ item.poster_alt | default: item.title | escape }}" />
+							{% endif %}
+						<video class="work-card-video{% unless item.image or item.poster %} work-card-video--only{% endunless %}" muted loop playsinline preload="metadata" aria-hidden="true"{% if item.poster and item.poster != "" %} poster="{{ item.poster | relative_url | escape }}"{% endif %}>
+							<source src="{{ item.video | relative_url | escape }}" />
+						</video>
+						{% elsif item.image and item.image != "" %}
+						<img src="{{ item.image | relative_url | escape }}" alt="{{ item.image_alt | default: item.title | escape }}" />
+						{% elsif item.poster and item.poster != "" %}
+						<img src="{{ item.poster | relative_url | escape }}" alt="{{ item.poster_alt | default: item.title | escape }}" />
+						{% else %}
+						<span><span class="icon regular fa-image" aria-hidden="true"></span>Add thumbnail</span>
+						{% endif %}
+					</span>
+				</button>
+				<h3 class="work-card-title">{{ item.title | escape }}</h3>
+				{% if item.audience and item.audience != "" %}
+				<p class="project-audience"><span>Made for: </span>{{ item.audience | escape }}</p>
+				{% endif %}
+				{% if item.tags and item.tags.size > 0 %}
+				<ul class="project-tags" aria-label="{{ include.item_type | escape }} contribution tags">
+					{% for tag in item.tags %}
+					<li>{{ tag | escape }}</li>
+					{% endfor %}
+				</ul>
+				{% endif %}
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+
+	{% for item in include.items %}
+	{% capture dialog_id %}{{ include.item_type | downcase }}-{{ item.id }}{% endcapture %}
+	<dialog class="showcase-dialog" id="{{ dialog_id | escape }}" aria-labelledby="{{ dialog_id | escape }}-title">
+		<div class="showcase-media" data-showcase-carousel aria-label="{{ include.item_type | escape }} media gallery">
+			<div class="showcase-carousel-stage">
+			{% assign has_media = false %}
+			{% if item.video and item.video != "" %}
+			{% assign has_media = true %}
+			<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="video" data-carousel-label="{{ item.title | escape }}">
+				<video class="showcase-carousel-video" muted loop playsinline preload="metadata" controls{% if item.poster and item.poster != "" %} poster="{{ item.poster | relative_url | escape }}"{% elsif item.image and item.image != "" %} poster="{{ item.image | relative_url | escape }}"{% endif %}>
+					<source src="{{ item.video | relative_url | escape }}" />
+				</video>
+			</div>
+			{% endif %}
+			{% assign first_gallery_item = item.gallery | first %}
+			{% if item.image and item.image != "" %}
+				{% assign has_media = true %}
+				{% unless item.video and item.video != "" and first_gallery_item.image == item.image %}
+				<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="image" data-carousel-label="{{ item.image_alt | default: item.title | escape }}">
+					<button class="showcase-image-button" type="button" data-gallery-image aria-label="View full-size image: {{ item.image_alt | default: item.title | escape }}">
+						<img src="{{ item.image | relative_url | escape }}" alt="{{ item.image_alt | default: item.title | escape }}" />
+					</button>
+				</div>
+				{% endunless %}
+			{% elsif item.poster and item.poster != "" and item.video == blank %}
+				{% assign has_media = true %}
+				<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="image" data-carousel-label="{{ item.poster_alt | default: item.title | escape }}">
+					<button class="showcase-image-button" type="button" data-gallery-image aria-label="View full-size image: {{ item.poster_alt | default: item.title | escape }}">
+						<img src="{{ item.poster | relative_url | escape }}" alt="{{ item.poster_alt | default: item.title | escape }}" />
+					</button>
+				</div>
+			{% endif %}
+			{% for gallery_item in item.gallery %}
+					{% if gallery_item.video and gallery_item.video != "" %}
+					{% assign has_media = true %}
+					<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="video" data-carousel-label="{{ gallery_item.alt | default: item.title | escape }}">
+						<video class="showcase-carousel-video" muted loop playsinline preload="metadata" controls{% if gallery_item.poster and gallery_item.poster != "" %} poster="{{ gallery_item.poster | relative_url | escape }}"{% elsif gallery_item.image and gallery_item.image != "" %} poster="{{ gallery_item.image | relative_url | escape }}"{% endif %}>
+							<source src="{{ gallery_item.video | relative_url | escape }}" />
+						</video>
+					</div>
+					{% elsif gallery_item.image and gallery_item.image != "" %}
+						{% assign has_media = true %}
+						{% unless gallery_item.image == item.image %}
+					<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="image" data-carousel-label="{{ gallery_item.alt | default: item.title | escape }}">
+						<button class="showcase-image-button" type="button" data-gallery-image aria-label="View full-size image: {{ gallery_item.alt | default: item.title | escape }}">
+							<img src="{{ gallery_item.image | relative_url | escape }}" alt="{{ gallery_item.alt | default: item.title | escape }}" />
+						</button>
+					</div>
+						{% endunless %}
+					{% endif %}
+			{% endfor %}
+			{% unless has_media %}
+				<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="empty" data-carousel-label="No media added">
+					<span class="showcase-carousel-empty"><span class="icon regular fa-image" aria-hidden="true"></span>Add media</span>
+				</div>
+			{% endunless %}
+			</div>
+			<div class="showcase-carousel-thumbnails" data-carousel-thumbnails role="group" aria-label="Choose gallery media"></div>
+		</div>
+		<div class="showcase-details">
+			<button class="showcase-dialog-close" type="button" aria-label="Close {{ include.item_type | downcase }} details">&times;</button>
+			<p class="showcase-eyebrow eyebrow">{{ include.item_type | escape }}</p>
+			<h2 id="{{ dialog_id | escape }}-title">{{ item.title | escape }}</h2>
+			{% if item.audience and item.audience != "" %}
+			<p class="project-audience"><span>Made for: </span>{{ item.audience | escape }}</p>
+			{% endif %}
+			{% if item.tags and item.tags.size > 0 %}
+			<ul class="project-tags" aria-label="{{ include.item_type | escape }} contribution tags">
+				{% for tag in item.tags %}
+				<li>{{ tag | escape }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+			{% if item.role and item.role != "" or item.year %}
+			<dl class="showcase-meta">
+				{% if item.role and item.role != "" %}
+				<div><dt>My role</dt><dd>{{ item.role | escape }}</dd></div>
+				{% endif %}
+				{% if item.year %}
+				<div><dt>Year</dt><dd>{{ item.year | escape }}</dd></div>
+				{% endif %}
+			</dl>
+			{% endif %}
+			{% if item.description and item.description != "" %}
+			<div class="showcase-description">
+				<h3>About the {{ include.item_type | downcase }}:</h3>
+				<p>{{ item.description | escape | newline_to_br }}</p>
+			</div>
+			{% endif %}
+		</div>
+	</dialog>
+	{% endfor %}
+</section>
+{% endif %}

@@ -1,0 +1,63 @@
+:root {
+	/*---Page and header backgrounds---*/
+	--color-page-background: #242943; /* Overall page background and dark contrast surfaces */
+	--color-header-background: #181c31; /* Header background */
+	--color-header-shadow: rgba(0, 0, 0, 0.15); /* Shadow below the fixed header */
+	--color-divider: rgba(255, 255, 255, 0.1); /* Section separators and subtle borders */
+	--color-menu-overlay: rgba(36, 41, 67, 0.9); /* Backdrop behind the open menu */
+	--color-menu-overlay-legacy: rgba(42, 47, 74, 0.975); /* More opaque menu background fallback for legacy IE */
+
+	/*---Panel colors---*/
+	--color-panel-background: #181c31; /* Main content panel background */
+	--color-panel-subtle: rgba(212, 212, 255, 0.035); /* Subtle field and alternating-row backgrounds */
+	--color-panel-faint: rgba(212, 212, 255, 0.025); /* Very faint panel tint */
+	--color-panel-shadow: rgba(12, 15, 28, 0.22); /* Shadow beneath panels and carousel cards */
+
+	/*---Text---*/
+	--color-text-primary: #ffffff; /* Main text, headings, and labels */
+	--color-text-secondary: rgba(244, 244, 255, 0.7); /* Secondary text and subtle separators */
+	--color-text-muted: rgba(244, 244, 255, 0.2); /* Placeholder and low-emphasis footer text */
+	--color-text-status-in-progress: #75baff; /* In-progress work status label */
+	--color-text-status-completed: #87c5a4; /* Completed work status label */
+	--color-text-worktype: #5596d6; /* Featured work type, such as Prototype or Writing */
+
+	/*---Icons and outlines---*/
+	--color-icon-primary: #ffffff; /* Primary icon color and icon badge background */
+	--color-outline-primary: #ffffff; /* Button borders and keyboard/focus outlines */
+
+	/*---Links---*/
+	--color-link-primary: #e0e8e9; /* Link hover and highlighted link color */
+	--color-link-active: #53e3fb; /* Link color while pressed */
+
+	/*---Buttons and other button-style controls---*/
+	--color-button-primary: #e0e8e9; /* Button text/fill and carousel arrow/dot color */
+	--color-button-hover: #53e3fb; /* Visible button highlight on hover */
+	--color-button-active: #7aebff; /* Button color while pressed */
+	--color-button-hover-wash: rgba(155, 241, 255, 0.1); /* Background tint while hovering over a button */
+	--color-button-active-wash: rgba(155, 241, 255, 0.1); /* Background tint while a button is pressed */
+
+	/*---Scrollbar---*/
+	--color-scrollbar-thumb: rgba(155, 241, 255, 0.55); /* Scrollbar thumb */
+	--color-scrollbar-thumb-hover: #e0e8e9; /* Scrollbar thumb on hover */
+	--color-scrollbar-background: rgba(12, 15, 28, 0.38); /* Scrollbar track */
+
+	/*---Carousel---*/
+	--color-carousel-accent: #e0e8e9; /* Accent stripe on standard carousel slides */
+	--color-carousel-accent-border: rgba(155, 241, 255, 0.28); /* Border around standard carousel slides */
+	--color-carousel-accent-wash: rgba(155, 241, 255, 0.09); /* Subtle background tint on standard carousel slides */
+	--color-carousel-overlay-strong: rgba(36, 41, 67, 0.4); /* Darker end of overlay over featured media */
+	--color-carousel-overlay-soft: rgba(36, 41, 67, 0.2); /* Softer end of overlay over featured media */
+	--color-carousel-letterbox: #181c31; /* Background showing around contained carousel media */
+
+	/*---Images---*/
+	--color-tile-image-overlay: rgba(36, 41, 67, 0.25); /* Tint over tile images for text contrast */
+
+	/*---Tile accents---*/
+	--color-tile-accent-1: #6fc3df; /* Accent for tile/banner style 1 */
+	--color-tile-accent-1-hover: #37a6cb; /* Active shade of accent 1, also used on social icon buttons */
+	--color-tile-accent-2: #8d82c4; /* Accent for tile/banner style 2 */
+	--color-tile-accent-3: #ec8d81; /* Accent for tile/banner style 3 */
+	--color-tile-accent-4: #e7b788; /* Accent for tile/banner style 4 */
+	--color-tile-accent-5: #8ea9e8; /* Accent for tile/banner style 5 */
+	--color-tile-accent-6: #87c5a4; /* Accent for tile/banner style 6 */
+}
