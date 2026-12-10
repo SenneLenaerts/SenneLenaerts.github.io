@@ -31,7 +31,12 @@ permalink: /index.html
 				<!-- Banner -->
 				<section id="banner" class="major">
 						<div class="inner">
-							{% assign featured_items = site.data.featured_work | where_exp: "item", "item.status == 'in_progress' or item.status == 'completed'" %}
+							{% assign featured_items = "" | split: "" %}
+							{% for entry in site.data.featured_work %}
+								{% if entry.status == "in_progress" or entry.status == "completed" %}
+									{% assign featured_items = featured_items | push: entry %}
+								{% endif %}
+							{% endfor %}
 							{% if featured_items.size > 0 %}
 							<div class="carousel carousel--featured" data-carousel data-carousel-interval="20000" aria-label="Featured work">
 								<div class="carousel-track">
