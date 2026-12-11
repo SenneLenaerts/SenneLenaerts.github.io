@@ -110,26 +110,12 @@
 			{% if item.audience and item.audience != "" %}
 			<p class="project-audience"><span>Made for: </span>{{ item.audience | escape }}</p>
 			{% endif %}
-			{% if item.tags and item.tags.size > 0 %}
-			<ul class="project-tags" aria-label="{{ include.item_type | escape }} contribution tags">
-				{% for tag in item.tags %}
-				<li>{{ tag | escape }}</li>
-				{% endfor %}
-			</ul>
-			{% endif %}
-			{% if item.role and item.role != "" or item.year or item.duration and item.duration != "" %}
 			<dl class="showcase-meta showcase-meta--project">
-				{% if item.role and item.role != "" %}
-				<div><dt>My role</dt><dd>{{ item.role | escape }}</dd></div>
-				{% endif %}
-				{% if item.year %}
-				<div><dt>Year</dt><dd>{{ item.year | escape }}</dd></div>
-				{% endif %}
-				{% if item.duration and item.duration != "" %}
-				<div><dt>Duration</dt><dd>{{ item.duration | escape }}</dd></div>
-				{% endif %}
+				<div><dt>My role</dt><dd>{{ item.role | default: "Not specified" | escape }}</dd></div>
+				<div><dt>Team size</dt><dd>{{ item.team_size | default: "Not specified" | escape }}</dd></div>
+				<div><dt>Year</dt><dd>{{ item.year | default: "Not specified" | escape }}</dd></div>
+				<div><dt>Duration</dt><dd>{{ item.duration | default: "Not specified" | escape }}</dd></div>
 			</dl>
-			{% endif %}
 			{% if item.description and item.description != "" %}
 			<div class="showcase-description">
 				<h3>About the {{ include.item_type | downcase }}:</h3>

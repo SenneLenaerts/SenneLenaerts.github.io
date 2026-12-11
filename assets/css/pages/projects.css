@@ -472,24 +472,24 @@ body:has(.showcase-dialog[open]) {
 				margin: 0 0 0.5em;
 				text-align: left;
 		}
-.showcase-dialog .project-tags {
-				justify-content: flex-start;
-				margin: 0 0 1em;
-		}
 .showcase-meta {
 				display: grid;
 				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 0.65em 1.5em;
-				margin: 0 0 1.5em;
+				gap: 0.75em;
+				margin: 1.25em 0 1.5em;
 		}
 .showcase-meta--project {
-				grid-template-columns: repeat(3, minmax(0, 1fr));
+				grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 .showcase-meta div {
 				min-width: 0;
+				padding: 0.9em 1em;
+				border: 1px solid var(--color-divider);
+				border-radius: 0.25em;
+				background: var(--color-panel-subtle);
 		}
 .showcase-meta dt {
-				margin-bottom: 0.3em;
+				margin-bottom: 0.45em;
 				color: var(--color-button-hover);
 				font-size: 0.75em;
 				font-weight: 600;
@@ -498,6 +498,9 @@ body:has(.showcase-dialog[open]) {
 		}
 .showcase-meta dd {
 				margin: 0;
+				color: var(--color-text-primary);
+				line-height: 1.4;
+				overflow-wrap: anywhere;
 		}
 .showcase-description {
 				padding-top: 1.25em;

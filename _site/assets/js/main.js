@@ -162,106 +162,36 @@
 
 		});
 
-	// Menu.
-		var $menu = $('#menu'),
-			$menuInner;
+	// Header popovers.
+		var $headerPopover = $('.header-work-menu, .header-contact-menu'),
+			$headerPopoverTrigger = $headerPopover.find('.header-work-trigger, .header-contact-trigger');
 
-		$menu.wrapInner('<div class="inner"></div>');
-		$menuInner = $menu.children('.inner');
-		$menu._locked = false;
+		$headerPopoverTrigger.on('click', function(event) {
+			event.preventDefault();
 
-		$menu._lock = function() {
+			var $menu = $(this).closest('.header-work-menu, .header-contact-menu'),
+				isOpen = $menu.hasClass('is-open');
 
-			if ($menu._locked)
-				return false;
+			$headerPopover.not($menu).removeClass('is-open');
+			$headerPopover.not($menu).find('.header-work-trigger, .header-contact-trigger').attr('aria-expanded', 'false');
+			$menu.toggleClass('is-open', !isOpen);
+			$(this).attr('aria-expanded', isOpen ? 'false' : 'true');
+		});
 
-			$menu._locked = true;
+		$body.on('click', function(event) {
+			if (!$(event.target).closest('.header-work-menu, .header-contact-menu').length) {
+				$headerPopover.removeClass('is-open');
+				$headerPopoverTrigger.attr('aria-expanded', 'false');
+			}
+		});
 
-			window.setTimeout(function() {
-				$menu._locked = false;
-			}, 350);
-
-			return true;
-
-		};
-
-		$menu._show = function() {
-
-			if ($menu._lock())
-				$body.addClass('is-menu-visible');
-
-		};
-
-		$menu._hide = function() {
-
-			if ($menu._lock())
-				$body.removeClass('is-menu-visible');
-
-		};
-
-		$menu._toggle = function() {
-
-			if ($menu._lock())
-				$body.toggleClass('is-menu-visible');
-
-		};
-
-		$menuInner
-			.on('click', function(event) {
-				event.stopPropagation();
-			})
-			.on('click', 'a', function(event) {
-
-				var href = $(this).attr('href');
-
-				event.preventDefault();
-				event.stopPropagation();
-
-				// Hide.
-					$menu._hide();
-
-				// Redirect.
-					window.setTimeout(function() {
-						window.location.href = href;
-					}, 250);
-
-			});
-
-		$menu
-			.appendTo($body)
-			.on('click', function(event) {
-
-				event.stopPropagation();
-				event.preventDefault();
-
-				$body.removeClass('is-menu-visible');
-
-			})
-			.append('<a class="close" href="#menu">Close</a>');
-
-		$body
-			.on('click', 'a[href="#menu"]', function(event) {
-
-				event.stopPropagation();
-				event.preventDefault();
-
-				// Toggle.
-					$menu._toggle();
-
-			})
-			.on('click', function(event) {
-
-				// Hide.
-					$menu._hide();
-
-			})
-			.on('keydown', function(event) {
-
-				// Hide on escape.
-					if (event.keyCode == 27)
-						$menu._hide();
-
-			});
+		$body.on('keydown', function(event) {
+			if (event.keyCode == 27) {
+				$headerPopover.removeClass('is-open');
+				$headerPopoverTrigger.attr('aria-expanded', 'false');
+				$headerPopoverTrigger.trigger('blur');
+			}
+		});
 
 
 })(jQuery);

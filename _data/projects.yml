@@ -15,6 +15,7 @@ prototypes:
       - "Game design"
       - "Game Development"
     role: "Game Designer & Developer"
+    team_size: ""
     year: 2026
     duration: "2 Days"
     description: ""
@@ -39,6 +40,7 @@ prototypes:
       - "Game design"
       - "Game Development"
     role: "Solo Developer"
+    team_size: ""
     year: 2026
     duration: ""
     description: ""
@@ -65,6 +67,7 @@ prototypes:
       - "Game design"
       - "Game Development"
     role: "Solo Developer"
+    team_size: ""
     year: 2026
     duration: ""
     description: ""

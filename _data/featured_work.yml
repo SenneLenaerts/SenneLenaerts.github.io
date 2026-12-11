@@ -13,7 +13,7 @@
   type: "Prototype"
   status: "in_progress"
   status_label: "In Progress"
-  image: ""
+  video: "/ContentFiles/Projects/CorruptedData/corrupted-data-trailer.mp4"
   media_fit: "cover"
   description: "A prototype build with concentric design working from the core mechanic of avoidance."
   url: "Projects.html#prototypes"
