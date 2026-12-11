@@ -18,7 +18,10 @@ prototypes:
     team_size: "3"
     year: 2026
     duration: "2 Days"
-    description: ""
+    description: "Bad Habits is a made by me and a small team of friends Robin Vermeulen and Liam Vertraeten during a 2-day game jam at school. 
+                  The game is a 3D vertical scroller where you have to drink and drive while avoiding obstacles. 
+                  Your character addicated to cigarrettes whille faint if you don't do it regualy but due to your cars ventilation 
+                  not working the smoke remains in your car for a short time so don't smoke to much."
     gallery:
       - image: "/ContentFiles/Projects/BadHabits/BadHabits_IngameStart.png"
         alt: "Bad Habits gameplay at the start"
