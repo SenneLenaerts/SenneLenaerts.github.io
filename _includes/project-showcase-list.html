@@ -117,13 +117,16 @@
 				{% endfor %}
 			</ul>
 			{% endif %}
-			{% if item.role and item.role != "" or item.year %}
-			<dl class="showcase-meta">
+			{% if item.role and item.role != "" or item.year or item.duration and item.duration != "" %}
+			<dl class="showcase-meta showcase-meta--project">
 				{% if item.role and item.role != "" %}
 				<div><dt>My role</dt><dd>{{ item.role | escape }}</dd></div>
 				{% endif %}
 				{% if item.year %}
 				<div><dt>Year</dt><dd>{{ item.year | escape }}</dd></div>
+				{% endif %}
+				{% if item.duration and item.duration != "" %}
+				<div><dt>Duration</dt><dd>{{ item.duration | escape }}</dd></div>
 				{% endif %}
 			</dl>
 			{% endif %}

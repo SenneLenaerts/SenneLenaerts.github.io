@@ -1,0 +1,76 @@
+.writing-card-cover {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	background: linear-gradient(145deg, var(--color-carousel-accent-wash), var(--color-panel-faint) 60%);
+	color: var(--color-text-primary);
+	font-size: 1.1em;
+	font-weight: 600;
+}
+
+.writing-card-cover .icon {
+	margin: 0;
+	color: var(--color-button-hover);
+}
+
+.writing-status {
+	margin: 0 0 0.75em;
+	color: var(--color-text-secondary);
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.writing-status.is-in-progress {
+	color: var(--color-text-status-in-progress);
+}
+
+.writing-status.is-completed {
+	color: var(--color-text-status-completed);
+}
+
+.writing-dialog .writing-cover-panel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.writing-cover {
+	display: flex;
+	width: min(100%, 22em);
+	aspect-ratio: 3 / 4;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	padding: 2em;
+	border: 1px solid var(--color-carousel-accent-border);
+	background: linear-gradient(145deg, var(--color-page-background), var(--color-panel-background) 75%);
+	box-shadow: 0 1em 2.5em var(--color-panel-shadow);
+	color: var(--color-text-primary);
+	font-size: 1.2em;
+	font-weight: 600;
+	text-align: center;
+}
+
+.writing-cover .icon {
+	color: var(--color-button-hover);
+	font-size: 2em;
+}
+
+.writing-dialog-type {
+	margin: 0 3em 0.75em 0;
+	font-size: 0.75em;
+	letter-spacing: 0.18em;
+}
+
+.writing-dialog .writing-status {
+	margin-bottom: 1.5em;
+}
+
+@media screen and (max-width: 736px) {
+	.writing-cover {
+		width: min(70%, 18em);
+	}
+}

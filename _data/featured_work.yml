@@ -5,7 +5,7 @@
   status_label: "Completed"
   video: "/ContentFiles/Projects/BadHabits/bad-habits-trailer-web.mp4"
   media_fit: "cover"
-  description: "Game Jam project, about drinking and driving as for as you can while having a smoke."
+  description: "Game Jam project, about drinking and driving as far as you can while having a smoke."
   url: "Projects.html#prototypes"
 
 - id: "Corrupted-Data"

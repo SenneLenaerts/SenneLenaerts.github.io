@@ -482,6 +482,9 @@ body:has(.showcase-dialog[open]) {
 				gap: 0.65em 1.5em;
 				margin: 0 0 1.5em;
 		}
+.showcase-meta--project {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 .showcase-meta div {
 				min-width: 0;
 		}

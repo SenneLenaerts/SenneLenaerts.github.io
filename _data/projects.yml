@@ -16,6 +16,7 @@ prototypes:
       - "Game Development"
     role: "Game Designer & Developer"
     year: 2026
+    duration: "2 Days"
     description: ""
     gallery:
       - image: "/ContentFiles/Projects/BadHabits/BadHabits_IngameStart.png"
@@ -39,6 +40,7 @@ prototypes:
       - "Game Development"
     role: "Solo Developer"
     year: 2026
+    duration: ""
     description: ""
     gallery:
       - image: "/ContentFiles/Projects/FloorIsLava/FloorIsLava_Start01.png"
@@ -64,6 +66,7 @@ prototypes:
       - "Game Development"
     role: "Solo Developer"
     year: 2026
+    duration: ""
     description: ""
     gallery:
       - image: "/ContentFiles/Projects/CaveSpelunking/CaveSpelunking_Ingame01.png"

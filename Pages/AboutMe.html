@@ -1,0 +1,154 @@
+---
+layout: null
+permalink: /AboutMe.html
+---
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>About Me | Senne Lenaerts</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="About Senne Lenaerts." />
+		
+		<!-- Link preview -->
+		<meta property="og:title" content="About Me | Senne Lenaerts" />
+		<meta property="og:description" content="I'm Senne Lenaerts, an aspiring game designer &amp; developer. I love making and playing all kinds of games, and in my spare time I also enjoy reading and writing." />
+		<meta property="og:image" content="https://SenneLenaerts.github.io/ContentFiles/banner.jpg" />
+		<meta property="og:type" content="website" />
+
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/pages/about-me.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+
+	<body class="is-preload">
+		<div id="wrapper">
+
+			{% include site-header.html %}
+
+			<div id="main" class="alt">
+				<section id="about">
+					<div class="inner">
+						<div class="about-intro">
+							<div class="about-profile">
+								<img class="about-profile-image" src="{{ site.data.about_me.profile_image | relative_url | escape }}" alt="Senne Lenaerts" />
+							</div>
+							<div class="about-copy">
+								<p class="about-eyebrow eyebrow">A little about me</p>
+								<p>
+									I'm Senne Lenaerts. My love for gaming started when I was a child. 
+									My favourite game series include the <strong>Soulsborne series</strong> by FromSoftware, <strong>NieR Series</strong> and 
+									the games by <strong>Project Moon</strong>. My inspirations for games are <strong>Yoko Taro</strong> 
+									for his unique storytelling, and <strong>Hidetaka Miyazaki</strong> for his worldbuilding and game design. 
+									I aspire to create games that are as impactful and memorable as the ones that inspired me.
+								</p>
+								<p>
+									Many forms of media have made me into the person I am today. Below this section you 
+									will get to know me even better through my tastes, passions and hobbies.
+								</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="gaming-3x3">
+					<div class="inner">
+						<div class="gaming-showcase">
+							<header class="major gaming-gallery-title">
+								<h2>My Gaming 3X3</h2>
+							</header>
+							<div class="gaming-showcase-content">
+								<div class="gaming-gallery">
+								{% for game in site.data.about_me.games %}
+								<div class="gaming-item">
+									<button class="gaming-tile" type="button" data-game-select
+											data-game-title="{{ game.title | escape }}"
+											data-game-maker="{{ game.maker | escape }}"
+											data-game-opinion="{{ game.opinion | escape }}"
+											aria-expanded="false"
+											aria-controls="gaming-game-details"
+											aria-label="Show details for {{ game.title | escape }}">
+										<img src="{{ game.image | relative_url | escape }}" alt="{{ game.image_alt | escape }}" />
+									</button>
+									<h3 class="gaming-game-title">{{ game.title | escape }}</h3>
+								</div>
+								{% endfor %}
+								</div>
+								<article class="gaming-detail-panel" id="gaming-game-details" aria-hidden="true">
+									<div class="gaming-detail-content">
+										<button class="gaming-detail-close" type="button" data-game-close aria-label="Close game details">&times;</button>
+										<h3 data-game-detail-title>Choose a game</h3>
+										<p class="gaming-detail-maker"><strong>Made by:</strong> <span data-game-detail-maker></span></p>
+										<p class="gaming-detail-opinion" data-game-detail-opinion></p>
+									</div>
+								</article>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="reading">
+					<div class="inner">
+						<div class="carousel carousel--books" data-carousel aria-label="Books I have read">
+							<header class="major carousel-heading">
+								<h3>Impactful Reads</h3>
+							</header>
+							<div class="carousel-track" aria-live="polite">
+								<button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous book">&lsaquo;</button>
+								{% for book in site.data.about_me.books %}
+								<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.books.size }}"{% unless forloop.first %} hidden{% endunless %}>
+									<img class="about-book-cover" src="{{ book.image | relative_url | escape }}" alt="{{ book.image_alt | escape }}" />
+									<div class="about-book-copy">
+										<div class="about-book-heading">
+											<h4>{{ book.title | escape }}</h4>
+											<p class="about-book-status is-{{ book.status | escape }}">{{ book.status_label | escape }}</p>
+										</div>
+										{% if book.description and book.description != "" %}
+										<p>{{ book.description | escape }}</p>
+										{% endif %}
+									</div>
+								</article>
+								{% endfor %}
+								<button class="carousel-arrow" type="button" data-carousel-next aria-label="Next book">&rsaquo;</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="music">
+					<div class="inner">
+						<div class="carousel carousel--music" data-carousel data-carousel-preview aria-label="Music and albums">
+							<header class="major carousel-heading">
+								<h3>Music I Enjoy</h3>
+							</header>
+							<div class="carousel-track" aria-live="polite">
+								<button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous album">&lsaquo;</button>
+								{% for album in site.data.about_me.music %}
+								<article class="carousel-slide about-album-card" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.music.size }}"{% unless forloop.first %} hidden{% endunless %}>
+									<img class="about-album-cover" src="{{ album.image | relative_url | escape }}" alt="{{ album.image_alt | escape }}" />
+									<h4>{{ album.title | escape }}</h4>
+									<p>{{ album.subtitle | escape }}</p>
+									<p>{{ album.artist | escape }}</p>
+								</article>
+								{% endfor %}
+								<button class="carousel-arrow" type="button" data-carousel-next aria-label="Next album">&rsaquo;</button>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			{% include site-footer.html %}
+
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/jquery.scrolly.min.js"></script>
+		<script src="../assets/js/jquery.scrollex.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+		<script src="../assets/js/pages/about-me.js"></script>
+	</body>
+</html>
