@@ -57,4 +57,66 @@
 
 		});
 
+	// Hobbies & interests picker: the selected card shows its panel.
+	// Arrows (and the left/right keys on a card) move to the previous/next
+	// interest, wrapping around. A link to #interest-<id> opens that interest.
+		document.querySelectorAll('[data-interests]').forEach(function(picker) {
+
+			var cards = Array.from(picker.querySelectorAll('[data-interest]'));
+			var section = picker.closest('section') || document;
+			var index = 0;
+
+			if (cards.length == 0)
+				return;
+
+			var select = function(newIndex, moveFocus) {
+
+				index = (newIndex + cards.length) % cards.length;
+
+				cards.forEach(function(card, i) {
+					var isSelected = i === index;
+					var panel = section.querySelector('[data-interest-panel="' + card.getAttribute('data-interest') + '"]');
+
+					card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+					card.tabIndex = isSelected ? 0 : -1;
+					card.classList.toggle('is-selected', isSelected);
+
+					if (panel)
+						panel.hidden = !isSelected;
+				});
+
+				cards[index].scrollIntoView({ block: 'nearest', inline: 'center', behavior: PortfolioMedia.prefersReducedMotion ? 'auto' : 'smooth' });
+
+				if (moveFocus)
+					cards[index].focus();
+
+			};
+
+			cards.forEach(function(card, i) {
+				card.addEventListener('click', function() { select(i, false); });
+				card.addEventListener('keydown', function(event) {
+					if (event.key === 'ArrowRight') { event.preventDefault(); select(index + 1, true); }
+					else if (event.key === 'ArrowLeft') { event.preventDefault(); select(index - 1, true); }
+					else if (event.key === 'Home') { event.preventDefault(); select(0, true); }
+					else if (event.key === 'End') { event.preventDefault(); select(cards.length - 1, true); }
+				});
+			});
+
+			var previous = picker.querySelector('[data-interests-previous]');
+			var next = picker.querySelector('[data-interests-next]');
+			if (previous) previous.addEventListener('click', function() { select(index - 1, false); });
+			if (next) next.addEventListener('click', function() { select(index + 1, false); });
+
+			// Open the interest named in the address, e.g. /about/#interest-music.
+			var fromHash = cards.findIndex(function(card) {
+				return '#interest-' + card.getAttribute('data-interest') === window.location.hash;
+			});
+
+			if (fromHash > 0)
+				select(fromHash, false);
+			else
+				cards[0].classList.add('is-selected');
+
+		});
+
 })(jQuery);

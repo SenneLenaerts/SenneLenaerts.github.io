@@ -486,3 +486,103 @@ margin-bottom: 0;
 	}
 
 }
+
+/* Hobbies & interests picker: Pages/about.html, assets/js/pages/about-me.js */
+
+.interests-heading {
+	margin-right: auto;
+	margin-left: auto;
+	text-align: center;
+}
+
+.interests-heading h2 {
+	margin-bottom: 0;
+}
+
+.interests-picker {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	margin: 0 auto 2.5em;
+}
+
+.interests-track {
+	display: flex;
+	gap: 1em;
+	min-width: 0;
+	padding: 0.75em 0.25em;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.interests-track::-webkit-scrollbar {
+	display: none;
+}
+
+.interest-card {
+	display: flex;
+	flex: 0 0 9.5em;
+	flex-direction: column;
+	gap: 0.6em;
+	height: auto;
+	margin: 0;
+	padding: 0.6em;
+	border: 1px solid var(--color-divider);
+	border-radius: 0.25em;
+	background: var(--color-panel-subtle);
+	box-shadow: none;
+	color: var(--color-text-secondary);
+	cursor: pointer;
+	line-height: 1.2;
+	letter-spacing: 0.15em;
+	opacity: 0.65;
+	scroll-snap-align: center;
+	text-transform: uppercase;
+	transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.interest-card:hover {
+	opacity: 1;
+	color: var(--color-text-primary);
+}
+
+.interest-card.is-selected,
+.interest-card[aria-selected="true"] {
+	border-color: var(--color-carousel-accent);
+	color: var(--color-button-hover);
+	opacity: 1;
+	transform: translateY(-0.25em);
+}
+
+.interest-card:focus-visible {
+	outline: 2px solid var(--color-outline-primary);
+	outline-offset: 2px;
+}
+
+.interest-card-image {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	border-radius: 0.15em;
+	object-fit: cover;
+}
+
+.interest-card-title {
+	font-size: 0.8em;
+	font-weight: 600;
+	text-align: center;
+}
+
+@media screen and (max-width: 736px) {
+	.interests-picker .carousel-arrow {
+		flex-basis: 2rem;
+		width: 2rem;
+		font-size: 2.5rem;
+	}
+
+	.interest-card {
+		flex-basis: 7em;
+	}
+}

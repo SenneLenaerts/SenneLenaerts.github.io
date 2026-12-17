@@ -35,87 +35,107 @@ scripts:
 		</div>
 	</section>
 
-	<section id="gaming-3x3">
+	<section id="interests">
 		<div class="inner">
-			<div class="gaming-showcase">
-				<header class="major gaming-gallery-title">
-					<h2>My Gaming 3X3</h2>
-				</header>
-				<div class="gaming-showcase-content">
-					<div class="gaming-gallery">
-					{% for game in site.data.about_me.games %}
-					<div class="gaming-item">
-						<button class="gaming-tile" type="button" data-game-select
-								data-game-title="{{ game.title | escape }}"
-								data-game-maker="{{ game.maker | escape }}"
-								data-game-opinion="{{ game.opinion | escape }}"
-								aria-expanded="false"
-								aria-controls="gaming-game-details"
-								aria-label="Show details for {{ game.title | escape }}">
-							<img src="{{ game.image | relative_url | escape }}" alt="{{ game.image_alt | escape }}" />
-						</button>
-						<h3 class="gaming-game-title">{{ game.title | escape }}</h3>
-					</div>
-					{% endfor %}
-					</div>
-					<article class="gaming-detail-panel" id="gaming-game-details" aria-hidden="true">
-						<div class="gaming-detail-content">
-							<button class="gaming-detail-close button-plain" type="button" data-game-close aria-label="Close game details">&times;</button>
-							<h3 data-game-detail-title>Choose a game</h3>
-							<p class="gaming-detail-maker"><strong>Made by:</strong> <span data-game-detail-maker></span></p>
-							<p class="gaming-detail-opinion" data-game-detail-opinion></p>
-						</div>
-					</article>
-				</div>
-			</div>
-		</div>
-	</section>
+			<header class="major interests-heading">
+				<h2>Hobbies &amp; Interests</h2>
+			</header>
 
-	<section id="reading">
-		<div class="inner">
-			<div class="carousel carousel--books" data-carousel aria-label="Books I have read">
-				<header class="major carousel-heading">
-					<h3>Impactful Reads</h3>
-				</header>
-				<div class="carousel-track" aria-live="polite">
-					<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous book">&lsaquo;</button>
-					{% for book in site.data.about_me.books %}
-					<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.books.size }}"{% unless forloop.first %} hidden{% endunless %}>
-						<img class="about-book-cover" src="{{ book.image | relative_url | escape }}" alt="{{ book.image_alt | escape }}" />
-						<div class="about-book-copy">
-							<div class="about-book-heading">
-								<h4>{{ book.title | escape }}</h4>
-								<p class="status-label is-{{ book.status | replace: '_', '-' }} about-book-status">{% include status-label.html status=book.status in_progress="Currently reading" %}</p>
+			<!-- Picker: one card per interest (list in _data/about_me.yml). The
+			     selected card's panel below is shown, the others are hidden. -->
+			<div class="interests-picker" data-interests>
+				<button class="carousel-arrow button-plain" type="button" data-interests-previous aria-label="Previous interest">&lsaquo;</button>
+				<div class="interests-track" role="tablist" aria-label="Hobbies and interests">
+					{%- for interest in site.data.about_me.interests %}
+					<button class="interest-card" type="button" role="tab" id="interest-tab-{{ interest.id }}" aria-controls="interest-{{ interest.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-interest="{{ interest.id }}">
+						<img class="interest-card-image" src="{{ interest.image | relative_url | escape }}" alt="" />
+						<span class="interest-card-title">{{ interest.title | escape }}</span>
+					</button>
+					{%- endfor %}
+				</div>
+				<button class="carousel-arrow button-plain" type="button" data-interests-next aria-label="Next interest">&rsaquo;</button>
+			</div>
+
+			<!-- Gaming -->
+			<div class="interest-panel" id="interest-gaming" role="tabpanel" aria-labelledby="interest-tab-gaming" data-interest-panel="gaming">
+				<div class="gaming-showcase">
+					<header class="major gaming-gallery-title">
+						<h2>My Gaming 3X3</h2>
+					</header>
+					<div class="gaming-showcase-content">
+						<div class="gaming-gallery">
+						{% for game in site.data.about_me.games %}
+						<div class="gaming-item">
+							<button class="gaming-tile" type="button" data-game-select
+									data-game-title="{{ game.title | escape }}"
+									data-game-maker="{{ game.maker | escape }}"
+									data-game-opinion="{{ game.opinion | escape }}"
+									aria-expanded="false"
+									aria-controls="gaming-game-details"
+									aria-label="Show details for {{ game.title | escape }}">
+								<img src="{{ game.image | relative_url | escape }}" alt="{{ game.image_alt | escape }}" />
+							</button>
+							<h3 class="gaming-game-title">{{ game.title | escape }}</h3>
+						</div>
+						{% endfor %}
+						</div>
+						<article class="gaming-detail-panel" id="gaming-game-details" aria-hidden="true">
+							<div class="gaming-detail-content">
+								<button class="gaming-detail-close button-plain" type="button" data-game-close aria-label="Close game details">&times;</button>
+								<h3 data-game-detail-title>Choose a game</h3>
+								<p class="gaming-detail-maker"><strong>Made by:</strong> <span data-game-detail-maker></span></p>
+								<p class="gaming-detail-opinion" data-game-detail-opinion></p>
 							</div>
-							{% if book.description and book.description != "" %}
-							<p>{{ book.description | escape }}</p>
-							{% endif %}
-						</div>
-					</article>
-					{% endfor %}
-					<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next book">&rsaquo;</button>
+						</article>
+					</div>
 				</div>
 			</div>
-		</div>
-	</section>
 
-	<section id="music">
-		<div class="inner">
-			<div class="carousel carousel--music" data-carousel data-carousel-preview aria-label="Music and albums">
-				<header class="major carousel-heading">
-					<h3>Music I Enjoy</h3>
-				</header>
-				<div class="carousel-track" aria-live="polite">
-					<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous album">&lsaquo;</button>
-					{% for album in site.data.about_me.music %}
-					<article class="carousel-slide about-album-card" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.music.size }}"{% unless forloop.first %} hidden{% endunless %}>
-						<img class="about-album-cover" src="{{ album.image | relative_url | escape }}" alt="{{ album.image_alt | escape }}" />
-						<h4>{{ album.title | escape }}</h4>
-						<p>{{ album.subtitle | escape }}</p>
-						<p>{{ album.artist | escape }}</p>
-					</article>
-					{% endfor %}
-					<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next album">&rsaquo;</button>
+			<!-- Reading -->
+			<div class="interest-panel" id="interest-reading" role="tabpanel" aria-labelledby="interest-tab-reading" data-interest-panel="reading" hidden>
+				<div class="carousel carousel--books" data-carousel aria-label="Books I have read">
+					<header class="major carousel-heading">
+						<h3>Impactful Reads</h3>
+					</header>
+					<div class="carousel-track" aria-live="polite">
+						<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous book">&lsaquo;</button>
+						{% for book in site.data.about_me.books %}
+						<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.books.size }}"{% unless forloop.first %} hidden{% endunless %}>
+							<img class="about-book-cover" src="{{ book.image | relative_url | escape }}" alt="{{ book.image_alt | escape }}" />
+							<div class="about-book-copy">
+								<div class="about-book-heading">
+									<h4>{{ book.title | escape }}</h4>
+									<p class="status-label is-{{ book.status | replace: '_', '-' }} about-book-status">{% include status-label.html status=book.status in_progress="Currently reading" %}</p>
+								</div>
+								{% if book.description and book.description != "" %}
+								<p>{{ book.description | escape }}</p>
+								{% endif %}
+							</div>
+						</article>
+						{% endfor %}
+						<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next book">&rsaquo;</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Music -->
+			<div class="interest-panel" id="interest-music" role="tabpanel" aria-labelledby="interest-tab-music" data-interest-panel="music" hidden>
+				<div class="carousel carousel--music" data-carousel data-carousel-preview aria-label="Music and albums">
+					<header class="major carousel-heading">
+						<h3>Music I Enjoy</h3>
+					</header>
+					<div class="carousel-track" aria-live="polite">
+						<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous album">&lsaquo;</button>
+						{% for album in site.data.about_me.music %}
+						<article class="carousel-slide about-album-card" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.music.size }}"{% unless forloop.first %} hidden{% endunless %}>
+							<img class="about-album-cover" src="{{ album.image | relative_url | escape }}" alt="{{ album.image_alt | escape }}" />
+							<h4>{{ album.title | escape }}</h4>
+							<p>{{ album.subtitle | escape }}</p>
+							<p>{{ album.artist | escape }}</p>
+						</article>
+						{% endfor %}
+						<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next album">&rsaquo;</button>
+					</div>
 				</div>
 			</div>
 		</div>

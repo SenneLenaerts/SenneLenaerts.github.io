@@ -1,7 +1,9 @@
 /*
 	A single project page: _layouts/project.html
-	Layout: media viewer + info panel, optional play bar, write-up + details
-	sidebar, then "More of my work".
+	Layout: one grid (.project-layout). Left column: media viewer, optional play
+	bar, write-up. Right column (.project-side): info panel and links, spanning
+	all left rows so a long facts table grows down beside the write-up instead
+	of pushing it down. Then "More of my work".
 */
 
 .project-page {
@@ -42,22 +44,40 @@
 	line-height: 1.15;
 }
 
-/* Media viewer and info panel */
+/* Page grid: media, play bar and write-up on the left, info panel on the right */
 
-.project-hero {
+.project-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(16em, 22em);
-	gap: 1.5em;
+	grid-template-areas:
+		"media side"
+		"play  side"
+		"about side";
+	/* The last row takes any extra height of the side column, so the media and
+	   play bar keep their size and the write-up starts right below them. */
+	grid-template-rows: auto auto 1fr;
+	column-gap: 1.5em;
 	align-items: start;
 }
 
-.project-hero .showcase-media {
+.project-hero-media { grid-area: media; }
+.project-side { grid-area: side; }
+.project-layout .project-play-bar { grid-area: play; }
+.project-about { grid-area: about; }
+
+.project-side {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
+}
+
+.project-layout .showcase-media {
 	height: auto;
 	grid-template-rows: auto auto;
 	border-radius: 0.25em;
 }
 
-.project-hero .showcase-carousel-stage {
+.project-layout .showcase-carousel-stage {
 	aspect-ratio: 16 / 9;
 }
 
@@ -85,23 +105,20 @@
 	line-height: 1.6;
 }
 
-.project-quick-facts,
-.project-details {
+.project-quick-facts {
 	display: grid;
 	gap: 0.5em;
 	margin: 0;
 	font-size: 0.85em;
 }
 
-.project-quick-facts div,
-.project-details div {
+.project-quick-facts div {
 	display: grid;
 	grid-template-columns: 7.5em minmax(0, 1fr);
 	gap: 0.75em;
 }
 
-.project-quick-facts dt,
-.project-details dt {
+.project-quick-facts dt {
 	color: var(--color-text-secondary);
 	font-weight: 600;
 	letter-spacing: 0.08em;
@@ -110,8 +127,7 @@
 	line-height: 1.9;
 }
 
-.project-quick-facts dd,
-.project-details dd {
+.project-quick-facts dd {
 	margin: 0;
 }
 
@@ -149,15 +165,7 @@
 	margin: 0;
 }
 
-/* Write-up and details sidebar */
-
-.project-body {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(16em, 22em);
-	gap: 1.5em;
-	align-items: start;
-	margin-top: 3em;
-}
+/* Write-up */
 
 .project-section-title {
 	margin: 0 0 1em;
@@ -170,6 +178,7 @@
 
 .project-about {
 	max-width: 46em;
+	margin-top: 3em;
 }
 
 .project-about img {
@@ -182,11 +191,6 @@
 .project-empty {
 	color: var(--color-text-secondary);
 	font-style: italic;
-}
-
-.project-sidebar {
-	display: grid;
-	gap: 1.5em;
 }
 
 .project-panel {
@@ -246,9 +250,18 @@
 }
 
 @media screen and (max-width: 980px) {
-	.project-hero,
-	.project-body {
+	.project-layout {
 		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"media"
+			"side"
+			"play"
+			"about";
+		grid-template-rows: auto;
+	}
+
+	.project-side {
+		margin-top: 1.5em;
 	}
 
 	.project-capsule {

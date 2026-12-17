@@ -11,10 +11,12 @@ summary: "Game Jam project, about drinking and driving as far as you can while h
 made_for: "Game Jam"              # recommended: game jam, school project, personal...
 role: "Game Designer & Developer" # recommended: what you did
 team_size: "3"                    # recommended
-team:                              # optional: list of teammates' names
+team: 
+ - Liam Vertraeten
+ - Robin Vermeulen                          # optional: list of teammates' names
 duration: "2 Days"                # recommended: e.g. 2 Days
-engine:                           # optional: e.g. Unity, Unreal, Godot
-platforms:                        # optional: list, e.g. - "Windows"
+engine: Unity                          # optional: e.g. Unity, Unreal, Godot
+platforms: Windows                    # optional: list, e.g. - "Windows"
 tags:                             # recommended: list of what you contributed
 play_url:                         # optional: itch.io (or other) link, adds a Play bar
 links:                            # optional: list of - label: / url: pairs for the sidebar

@@ -1529,10 +1529,10 @@ a.icon.alt:before {
 		transition: background-color 0.2s ease-in-out;
 	}
 a.icon.alt:hover:before {
-		background-color: var(--color-tile-accent-1);
+		background-color: var(--color-button-hover);
 	}
 a.icon.alt:active:before {
-		background-color: var(--color-tile-accent-1-hover);
+		background-color: var(--color-button-active);
 	}
 .image {
 		border: 0;
@@ -2016,7 +2016,7 @@ button:disabled,
 			align-items: center;
 			margin-left: 1.25em;
 			padding: 0 1.25em;
-			color: var(--color-text-secondary);
+			color: var(--color-text-header-roles);
 			font-size: 0.68em;
 			letter-spacing: 0.12em;
 			line-height: 1.2;

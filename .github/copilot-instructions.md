@@ -36,7 +36,7 @@ Use this guide when changing Senne's portfolio. Keep the site consistent, easy t
 
 ## Content
 
-- Each project is one Markdown file in `_projects/` (copy `_projects/_template.md`, which lists every field). `kind: project` or `kind: prototype` picks the section on the Projects page, `order` sorts within it, and each card links to the project's own page (`/projects/<file-name>/`, layout `_layouts/project.html`): media viewer with an info panel, an optional Play bar (`play_url`), the Markdown body under "About this project", a Details sidebar (role, team, duration, engine, platforms, links) and "More of my work". There are no project pop-ups.
+- Each project is one Markdown file in `_projects/` (copy `_projects/_template.md`, which lists every field). `kind: project` or `kind: prototype` picks the section on the Projects page, `order` sorts within it, and each card links to the project's own page (`/projects/<file-name>/`, layout `_layouts/project.html`): media viewer with an info panel (summary plus one facts table: status, type, made for, year, role, team, duration, engine, platforms), an optional Play bar (`play_url`), the Markdown body under "About this project", a Links sidebar (only when `links` are set) and "More of my work". There are no project pop-ups.
 - Each written work is one Markdown file in `_writing/` (copy `_writing/_template.md`), rendered on `Pages/writing.html`.
 - The home page carousel shows every project and written work with `featured: true`, sorted by `featured_order`. There is no separate featured list.
 - `status` is one of `in_progress`, `completed` or `on_hold`; the readable label comes from `_includes/status-label.html`. Do not store a separate label.
