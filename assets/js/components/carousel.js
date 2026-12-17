@@ -12,13 +12,15 @@
 
 	Options, as attributes on the carousel:
 		data-carousel-interval="20000"  autoplay delay in ms; videos don't hold up the next slide
+		                                with autoplay, a .carousel-progress bar is added that fills up per slide
 		data-carousel-preview           also show the previous and next slide beside the current one
 
 	While moving, the carousel gets data-direction="next" or "previous" for CSS
 	animations (not set on first load, so the first slide doesn't animate in).
 
 	Videos with the class .carousel-video play only while their slide is showing.
-	Autoplay and video playback stay off for visitors who prefer reduced motion.
+	Autoplay pauses only while the keyboard is used inside the carousel (not on hover).
+	For visitors who prefer reduced motion, videos stay paused and slides just fade.
 */
 
 (function() {
@@ -36,7 +38,8 @@
 		if (total < 1)
 			return;
 
-		var autoplayEnabled = interval > 0 && total > 1 && !prefersReducedMotion;
+		// Autoplay also runs for reduced-motion visitors: CSS swaps the slide animation for a plain fade.
+		var autoplayEnabled = interval > 0 && total > 1;
 
 		var showSlide = function() {
 			slides.forEach(function(slide, i) {
@@ -69,8 +72,20 @@
 			});
 		};
 
+		// Gold bar along the bottom that fills up while the interval runs (autoplay only).
+		var progress = null;
+		if (autoplayEnabled) {
+			progress = document.createElement('div');
+			progress.className = 'carousel-progress';
+			progress.setAttribute('aria-hidden', 'true');
+			progress.style.setProperty('--carousel-interval', interval + 'ms');
+			carousel.appendChild(progress);
+		}
+
 		var stopAutoplay = function() {
 			window.clearTimeout(autoplayTimer);
+			if (progress)
+				progress.classList.remove('is-running');
 		};
 
 		var startAutoplay = function() {
@@ -79,10 +94,17 @@
 
 			stopAutoplay();
 
-			if (document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement))
+			// Pause only while someone is using the keyboard inside the carousel. Hovering or
+			// clicking an arrow doesn't pause it (the carousel fills most of the screen).
+			if (document.hidden || carousel.querySelector(':focus-visible'))
 				return;
 
 			// Move on after the interval, even if a slide's video is still playing.
+			if (progress) {
+				void progress.offsetWidth; // restart the fill animation from the left
+				progress.classList.add('is-running');
+			}
+
 			autoplayTimer = window.setTimeout(function() {
 				goTo(index + 1);
 			}, interval);
@@ -126,9 +148,10 @@
 		});
 
 		if (autoplayEnabled) {
-			carousel.addEventListener('mouseenter', stopAutoplay);
-			carousel.addEventListener('focusin', stopAutoplay);
-			carousel.addEventListener('mouseleave', startAutoplay);
+			carousel.addEventListener('focusin', function() {
+				if (carousel.querySelector(':focus-visible'))
+					stopAutoplay();
+			});
 			carousel.addEventListener('focusout', function() {
 				window.setTimeout(startAutoplay, 0);
 			});

@@ -49,6 +49,7 @@
 
 	/*---Carousel---*/
 	--color-carousel-accent: #c9a54c; /* Accent stripe on standard carousel slides */
+	--color-carousel-progress: #c9a54c; /* Bar along the bottom of the home carousel showing time until the next slide */
 	--color-carousel-accent-border: rgba(201, 165, 76, 0.28); /* Border around standard carousel slides */
 	--color-carousel-accent-wash: rgba(201, 165, 76, 0.07); /* Subtle background tint on standard carousel slides */
 	--color-carousel-overlay-strong: rgba(14, 14, 14, 0.45); /* Darker end of overlay over featured media */

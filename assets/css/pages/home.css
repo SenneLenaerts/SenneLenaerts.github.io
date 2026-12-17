@@ -745,4 +745,34 @@ body.is-preload #banner > .inner {
 	.carousel--featured .carousel-slide::before {
 		animation: none !important;
 	}
+
+	/* Plain fade instead of the slide-in. */
+	.carousel--featured[data-direction] .carousel-slide.is-current {
+		animation: carousel-fade-in 0.4s ease-out both !important;
+	}
+}
+
+@keyframes carousel-fade-in {
+	from { opacity: 0; }
+}
+
+/* Autoplay progress bar (added by carousel.js): fills left to right over one interval. */
+.carousel--featured .carousel-progress {
+	position: absolute;
+	z-index: 3;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 4px;
+	background: var(--color-carousel-progress);
+	transform: scaleX(0);
+	transform-origin: left center;
+	pointer-events: none;
+}
+.carousel--featured .carousel-progress.is-running {
+	animation: carousel-progress var(--carousel-interval, 4000ms) linear forwards;
+}
+@keyframes carousel-progress {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
 }
