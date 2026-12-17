@@ -1,0 +1,5 @@
+{%- comment -%} Prints a list's non-blank items joined with ", ". Parameter: list. {%- endcomment -%}
+{%- assign first = true -%}
+{%- for entry in include.list -%}
+	{%- if entry and entry != "" -%}{%- unless first %}, {% endunless -%}{{ entry | escape }}{%- assign first = false -%}{%- endif -%}
+{%- endfor -%}

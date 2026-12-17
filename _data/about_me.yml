@@ -58,20 +58,17 @@ games:
 
 books:
   - title: "The Metamorphosis"
-    status: "completed"
-    status_label: "Completed"
+    status: completed
     description: ""
     image: "/ContentFiles/BookCoverArt/TheMetamorphosis_cover.jpg"
     image_alt: "Cover for The Metamorphosis"
   - title: "The Stranger"
-    status: "completed"
-    status_label: "Completed"
+    status: completed
     description: ""
     image: "/ContentFiles/BookCoverArt/TheStranger_cover.jpg"
     image_alt: "Cover for The Stranger"
   - title: "The Odyssey"
-    status: "currently-reading"
-    status_label: "Currently reading"
+    status: in_progress   # in_progress, completed or on_hold
     description: "Still processing..."
     image: "/ContentFiles/BookCoverArt/TheOdyssey_cover.jpg"
     image_alt: "Cover for The Odyssey"

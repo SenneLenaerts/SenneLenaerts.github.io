@@ -1,0 +1,19 @@
+---
+title: Projects
+description: Game projects and prototypes by Senne Lenaerts.
+permalink: /projects/
+redirect_from:
+  - /Projects.html
+styles:
+  - components/showcase
+scripts:
+  - components/showcase
+---
+{%- comment -%} Each file in _projects/ is one card. `kind` picks the section, `order` sorts within it. {%- endcomment -%}
+{%- assign all_projects = site.projects | sort: "order" -%}
+{%- assign projects = all_projects | where: "kind", "project" -%}
+{%- assign prototypes = all_projects | where: "kind", "prototype" -%}
+<div id="main" class="alt">
+	{% include project-list.html items=projects section_id="projects-list" title="Projects" item_type="Project" %}
+	{% include project-list.html items=prototypes section_id="prototypes" title="Prototypes" item_type="Prototype" %}
+</div>

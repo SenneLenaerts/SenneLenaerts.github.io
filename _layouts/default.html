@@ -1,0 +1,48 @@
+<!DOCTYPE HTML>
+<html lang="{{ site.lang | default: 'en' }}">
+	<head>
+		{%- assign page_title = page.title | default: site.title -%}
+		{%- assign page_description = page.description | default: site.description -%}
+		{%- assign page_image = page.og_image | default: page.thumbnail | default: site.og_image -%}
+		<title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}Portfolio | {{ site.title }}{% endif %}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="{{ page_description | strip_html | strip_newlines | escape }}" />
+		<link rel="canonical" href="{{ page.url | absolute_url }}" />
+
+		<!-- Link preview -->
+		<meta property="og:title" content="{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }} | Portfolio{% endif %}" />
+		<meta property="og:description" content="{{ page_description | strip_html | strip_newlines | escape }}" />
+		<meta property="og:image" content="{{ page_image | absolute_url }}" />
+		<meta property="og:url" content="{{ page.url | absolute_url }}" />
+		<meta property="og:type" content="website" />
+
+		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+		{%- for stylesheet in page.styles %}
+		<link rel="stylesheet" href="{{ stylesheet | prepend: '/assets/css/' | append: '.css' | relative_url }}" />
+		{%- endfor %}
+		<noscript><link rel="stylesheet" href="{{ '/assets/css/noscript.css' | relative_url }}" /></noscript>
+	</head>
+
+	<body class="is-preload">
+		<div id="wrapper">
+			{% include site-header.html home=page.home %}
+
+			{{ content }}
+
+			{% include site-footer.html %}
+		</div>
+
+		<script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/jquery.scrolly.min.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/jquery.scrollex.min.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/browser.min.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/breakpoints.min.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/util.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/components/media.js' | relative_url }}"></script>
+		{%- for script in page.scripts %}
+		<script src="{{ script | prepend: '/assets/js/' | append: '.js' | relative_url }}"></script>
+		{%- endfor %}
+	</body>
+</html>

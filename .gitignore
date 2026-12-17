@@ -1,0 +1,13 @@
+# Jekyll build output and caches (GitHub Pages builds the site itself)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+
+# Local-only folders
+_Ignore/
+
+# Full-quality source videos: keep them on disk, publish only the -web versions
+ContentFiles/Projects/BadHabits/bad-habits-trailer.mp4
+ContentFiles/Projects/CorruptedData/corrupted-data-trailer.mp4

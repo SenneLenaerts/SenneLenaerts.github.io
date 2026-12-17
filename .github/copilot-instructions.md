@@ -4,13 +4,16 @@ Use this guide when changing Senne's portfolio. Keep the site consistent, easy t
 
 ## Project layout
 
-- This is a static Jekyll site using HTML, Liquid, CSS, and JavaScript. Follow the patterns already used in nearby files; do not introduce another framework or build system for a small feature.
-- Put pages in `Pages/`, shared Liquid markup in `_includes/`, and reusable structured content in `_data/*.yml`.
-- Use `_includes/site-header.html` and `_includes/site-footer.html` for the shared site chrome.
-- Put shared styles in `assets/css/main.css` and shared theme variables in `assets/css/theme.css` (imported by `main.css`). Put page-only styles in `assets/css/pages/<page>.css`.
-- Put shared JavaScript in `assets/js/main.js` and page-only behavior in `assets/js/pages/<page>.js`. Load scripts in the order required by their dependencies and keep page-specific code off unrelated pages.
-- Keep styles, scripts, fonts, and vendor files in `assets/`. Keep portfolio images, GIFs, and videos in `ContentFiles/`; use the exact filename casing and the existing `/ContentFiles/...` URL convention. Do not reintroduce old `/images/...` paths or duplicate asset folders.
-- `_site/` is generated output, not source. Never edit it directly. Build to a temporary destination when validating so the tracked/generated copy is not overwritten.
+- This is a static Jekyll site (GitHub Pages) using HTML, Liquid, CSS, and JavaScript. Follow the patterns already used in nearby files; do not introduce another framework or build system for a small feature.
+- Site-wide settings live in `_config.yml`: site title and description, author roles, `social` links (header Contact menu and footer), `navigation` (header menu), collections and defaults.
+- Every page uses `_layouts/default.html`, which holds the `<head>`, link-preview tags, header, footer and the shared scripts. A page lists its extra stylesheets and scripts in front matter as `styles:` and `scripts:` (paths under `assets/css/` and `assets/js/`, without the extension). Do not copy the `<head>` or script tags into a page.
+- Pages live in `Pages/` with lowercase folder URLs set by `permalink:` (`/`, `/about/`, `/projects/`, `/writing/`). Old `.html` URLs keep working through `redirect_from:`.
+- Shared Liquid markup lives in `_includes/`: `site-header.html`, `site-footer.html`, `social-links.html`, `status-label.html`, `project-list.html` (Projects page cards), `project-cover.html` (a card image with hover trailer), `project-media.html` (media viewer) and `lightbox.html`.
+- Styles: shared styles in `assets/css/main.css`, theme variables in `assets/css/theme.css` (imported by `main.css`), reusable components in `assets/css/components/<name>.css`, and page-only styles in `assets/css/pages/<page>.css`.
+- Shared CSS classes to reuse before writing new rules: `.eyebrow` / `.eyebrow--small` (small caps labels), `.status-label.is-in-progress|is-completed|is-on-hold` (status colours), `.button-plain` (removes the template button look from icon, arrow and image buttons) and `.close-button` (round close button in `components/showcase.css`; set only `top`/`right` per use).
+- Scripts: shared template behaviour in `assets/js/main.js`, reusable components in `assets/js/components/` (`media.js` for `PortfolioMedia.playVideo/pauseVideo/prefersReducedMotion`, loaded on every page; `carousel.js` for every `[data-carousel]`, `showcase.js` for card video previews, the Writing dialogs, media viewers and the lightbox), and page-only behaviour in `assets/js/pages/<page>.js`. New code should be plain JavaScript; jQuery is only kept for the template scripts.
+- Keep portfolio images, GIFs, and videos in `ContentFiles/`; use the exact filename casing and the `/ContentFiles/...` URL convention. Use WebP or JPG for screenshots (about 1920 px wide at most) and MP4 under ~10 MB for videos. Full-quality source files stay out of git (see `.gitignore`).
+- `_site/` is generated output and is not tracked. Never edit it. Preview with `bundle exec jekyll serve`.
 
 ## Working with the codebase
 
@@ -31,20 +34,20 @@ Use this guide when changing Senne's portfolio. Keep the site consistent, easy t
 - Add meaningful `alt` text to informative images and `alt=""` to decorative images. Video thumbnails should have an appropriate still image or poster fallback when available.
 - Keep vendor code and minified vendor files unchanged unless the task specifically requires changing that dependency.
 
-## Content and YAML
+## Content
 
-- Put repeated or structured content in `_data/*.yml` rather than duplicating it in page markup. Escape dynamic text in Liquid output unless raw HTML is explicitly required and safe.
-- Home-page carousel content lives in `_data/featured_work.yml` and is rendered in `Pages/index.html`. Its current visibility filter uses `in_progress` and `completed`; keep `status_label` consistent with `status`. `media_fit: cover` opts into cover sizing; otherwise media uses the default fit. Optional `video`, `poster`, and `background_image` fields are supported by the current template.
-- Projects and prototypes live in the `projects` and `prototypes` lists in `_data/projects.yml`. `Pages/Projects.html` renders both through `_includes/project-showcase-list.html`; add or edit entries in YAML rather than hard-coding cards or dialogs in the page.
-- Project entries can use `id`, `title`, `audience`, `image`, `image_alt`, `video`, `poster`, `tags`, `role`, `team_size`, `year`, `duration`, `description`, and `gallery` fields. `team_size` and `duration` are optional free-form text. Each `gallery` entry can contain an `image` or `video`, an optional `poster` for video previews, and `alt` text. Use a still image or GIF for `image`; a video can provide the card preview, and `poster` supplies a still fallback. Keep paths pointed at files in `ContentFiles/`.
-- Written works live in the `works` list in `_data/writing.yml` and are rendered in `Pages/Writing.html`. Entries can use `id`, `title`, `type`, `status`, `duration`, `description`, `details`, and `url`. `duration` is optional free-form text describing time spent or time in progress.
-- About Me content lives in `_data/about_me.yml` and is rendered in `Pages/AboutMe.html`. Keep the `games`, `books`, and `music` lists there, with media paths pointing to files in `ContentFiles/`.
-- Use lowercase kebab-case IDs for new entries. IDs may be used to generate dialog IDs or anchors, so do not rename existing IDs without updating every dependent reference.
-- Add new content to an existing data file and renderer when they already serve the purpose. Do not create a second JSON/YAML format for the same content.
+- Each project is one Markdown file in `_projects/` (copy `_projects/_template.md`, which lists every field). `kind: project` or `kind: prototype` picks the section on the Projects page, `order` sorts within it, and each card links to the project's own page (`/projects/<file-name>/`, layout `_layouts/project.html`): media viewer with an info panel, an optional Play bar (`play_url`), the Markdown body under "About this project", a Details sidebar (role, team, duration, engine, platforms, links) and "More of my work". There are no project pop-ups.
+- Each written work is one Markdown file in `_writing/` (copy `_writing/_template.md`), rendered on `Pages/writing.html`.
+- The home page carousel shows every project and written work with `featured: true`, sorted by `featured_order`. There is no separate featured list.
+- `status` is one of `in_progress`, `completed` or `on_hold`; the readable label comes from `_includes/status-label.html`. Do not store a separate label.
+- Leave optional fields out instead of setting them to `""`.
+- About Me content lives in `_data/about_me.yml` and is rendered in `Pages/about.html`. Keep the `games`, `books`, and `music` lists there, with media paths pointing to files in `ContentFiles/`.
+- Use lowercase kebab-case file names for new projects and works; the file name becomes the URL.
+- Escape dynamic text in Liquid output unless raw HTML is explicitly required and safe.
 
 ## Validation and cleanup
 
-- Run the smallest relevant validation. For Jekyll changes, run `jekyll build --destination <temporary-path>` instead of building over `_site/`.
+- Run the smallest relevant validation. For Jekyll changes, run `bundle exec jekyll build --destination <temporary-path>`.
 - For UI changes, inspect the rendered page at relevant desktop and mobile widths; exercise affected links, dialogs, galleries, and controls, and check the browser console when available.
 - Verify that changed pages load the intended CSS and JavaScript, that local media URLs resolve, and that in-page links and accessibility behavior still work.
 - Review the final diff and worktree status. Run whitespace checks on changed source files; do not mass-format or “clean up” unrelated/generated files to silence unrelated warnings.

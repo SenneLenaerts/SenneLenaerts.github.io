@@ -1,0 +1,123 @@
+---
+title: About Me
+description: "I'm Senne Lenaerts, an aspiring game designer & developer. I love making and playing all kinds of games, and in my spare time I also enjoy reading and writing."
+permalink: /about/
+redirect_from:
+  - /AboutMe.html
+styles:
+  - pages/about-me
+scripts:
+  - components/carousel
+  - pages/about-me
+---
+{%- comment -%} The games, books and music lists live in _data/about_me.yml. {%- endcomment -%}
+<div id="main" class="alt">
+	<section id="about">
+		<div class="inner">
+			<div class="about-intro">
+				<div class="about-profile">
+					<img class="about-profile-image" src="{{ site.data.about_me.profile_image | relative_url | escape }}" alt="Senne Lenaerts" />
+				</div>
+				<div class="about-copy">
+					<p class="eyebrow eyebrow--small">A little about me</p>
+					<p>
+						I'm Senne Lenaerts. Avid gamer and wannabe book nerd. 
+						My favorite games include the <strong>Soulsborne series</strong> by FromSoftware, <strong>NieR Series</strong> and 
+						the games by <strong>Project Moon</strong>. 
+						Storytelling has become a quite big part of my life, wanting to turn all the stories in my head
+						into fantastic stories.
+					</p>
+					<p>
+						Below you'll find even more forms of media that I enjoy, and maybe through them you'll learn a little more about me.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="gaming-3x3">
+		<div class="inner">
+			<div class="gaming-showcase">
+				<header class="major gaming-gallery-title">
+					<h2>My Gaming 3X3</h2>
+				</header>
+				<div class="gaming-showcase-content">
+					<div class="gaming-gallery">
+					{% for game in site.data.about_me.games %}
+					<div class="gaming-item">
+						<button class="gaming-tile" type="button" data-game-select
+								data-game-title="{{ game.title | escape }}"
+								data-game-maker="{{ game.maker | escape }}"
+								data-game-opinion="{{ game.opinion | escape }}"
+								aria-expanded="false"
+								aria-controls="gaming-game-details"
+								aria-label="Show details for {{ game.title | escape }}">
+							<img src="{{ game.image | relative_url | escape }}" alt="{{ game.image_alt | escape }}" />
+						</button>
+						<h3 class="gaming-game-title">{{ game.title | escape }}</h3>
+					</div>
+					{% endfor %}
+					</div>
+					<article class="gaming-detail-panel" id="gaming-game-details" aria-hidden="true">
+						<div class="gaming-detail-content">
+							<button class="gaming-detail-close button-plain" type="button" data-game-close aria-label="Close game details">&times;</button>
+							<h3 data-game-detail-title>Choose a game</h3>
+							<p class="gaming-detail-maker"><strong>Made by:</strong> <span data-game-detail-maker></span></p>
+							<p class="gaming-detail-opinion" data-game-detail-opinion></p>
+						</div>
+					</article>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="reading">
+		<div class="inner">
+			<div class="carousel carousel--books" data-carousel aria-label="Books I have read">
+				<header class="major carousel-heading">
+					<h3>Impactful Reads</h3>
+				</header>
+				<div class="carousel-track" aria-live="polite">
+					<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous book">&lsaquo;</button>
+					{% for book in site.data.about_me.books %}
+					<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.books.size }}"{% unless forloop.first %} hidden{% endunless %}>
+						<img class="about-book-cover" src="{{ book.image | relative_url | escape }}" alt="{{ book.image_alt | escape }}" />
+						<div class="about-book-copy">
+							<div class="about-book-heading">
+								<h4>{{ book.title | escape }}</h4>
+								<p class="status-label is-{{ book.status | replace: '_', '-' }} about-book-status">{% include status-label.html status=book.status in_progress="Currently reading" %}</p>
+							</div>
+							{% if book.description and book.description != "" %}
+							<p>{{ book.description | escape }}</p>
+							{% endif %}
+						</div>
+					</article>
+					{% endfor %}
+					<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next book">&rsaquo;</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="music">
+		<div class="inner">
+			<div class="carousel carousel--music" data-carousel data-carousel-preview aria-label="Music and albums">
+				<header class="major carousel-heading">
+					<h3>Music I Enjoy</h3>
+				</header>
+				<div class="carousel-track" aria-live="polite">
+					<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous album">&lsaquo;</button>
+					{% for album in site.data.about_me.music %}
+					<article class="carousel-slide about-album-card" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ site.data.about_me.music.size }}"{% unless forloop.first %} hidden{% endunless %}>
+						<img class="about-album-cover" src="{{ album.image | relative_url | escape }}" alt="{{ album.image_alt | escape }}" />
+						<h4>{{ album.title | escape }}</h4>
+						<p>{{ album.subtitle | escape }}</p>
+						<p>{{ album.artist | escape }}</p>
+					</article>
+					{% endfor %}
+					<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next album">&rsaquo;</button>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

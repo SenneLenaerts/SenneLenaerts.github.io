@@ -1,0 +1,18 @@
+{%- comment -%}
+	A project's card image: thumbnail (or poster), with the trailer playing over it
+	on hover (assets/js/components/showcase.js). Parameter: item.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign cover_image = item.thumbnail | default: item.poster -%}
+<span class="work-card-cover">
+	{%- if cover_image and cover_image != "" %}
+	<img{% if item.video and item.video != "" %} class="work-card-thumbnail"{% endif %} src="{{ cover_image | relative_url }}" alt="{{ item.thumbnail_alt | default: item.title | escape }}" loading="lazy" />
+	{%- endif %}
+	{%- if item.video and item.video != "" %}
+	<video class="work-card-video{% unless cover_image %} work-card-video--only{% endunless %}" muted loop playsinline preload="metadata" aria-hidden="true"{% if item.poster and item.poster != "" %} poster="{{ item.poster | relative_url }}"{% endif %}>
+		<source src="{{ item.video | relative_url }}" type="video/mp4" />
+	</video>
+	{%- elsif cover_image == nil %}
+	<span><span class="icon regular fa-image" aria-hidden="true"></span>Add thumbnail</span>
+	{%- endif %}
+</span>

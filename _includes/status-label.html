@@ -1,0 +1,12 @@
+{%- comment -%}
+	Prints the readable label for a status. Parameters: status, in_progress (optional
+	wording for in_progress, e.g. "Currently writing").
+	Colour it by putting it inside an element with
+	class="status-label is-{{ status | replace: '_', '-' }}" (styles in main.css).
+{%- endcomment -%}
+{%- case include.status -%}
+	{%- when "in_progress" -%}{{ include.in_progress | default: "In Progress" }}
+	{%- when "completed" -%}Completed
+	{%- when "on_hold" -%}On Hold
+	{%- else -%}{{ include.status | replace: "_", " " | capitalize }}
+{%- endcase -%}

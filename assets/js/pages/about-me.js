@@ -57,48 +57,4 @@
 
 		});
 
-		$('.carousel--books, .carousel--music').each(function() {
-
-			var $carousel = $(this),
-				$slides = $carousel.find('.carousel-slide'),
-				$previous = $carousel.find('[data-carousel-previous]'),
-				$next = $carousel.find('[data-carousel-next]'),
-				showPreviews = $carousel.is('[data-carousel-preview]'),
-				index = 0,
-				total = $slides.length;
-
-			if (total < 1)
-				return;
-
-			var showSlide = function() {
-				$slides.each(function(i) {
-					var isCurrent = i == index,
-						isPrevious = showPreviews && total > 2 && i == (index + total - 1) % total,
-						isNext = showPreviews && total > 2 && i == (index + 1) % total,
-						isVisible = isCurrent || isPrevious || isNext;
-
-					$(this)
-						.prop('hidden', !isVisible)
-						.attr('aria-hidden', isVisible ? 'false' : 'true')
-						.attr('aria-label', (i + 1) + ' of ' + total)
-						.toggleClass('is-previous', isPrevious)
-						.toggleClass('is-current', isCurrent)
-						.toggleClass('is-next', isNext);
-				});
-			};
-
-			$previous.on('click', function() {
-				index = (index + total - 1) % total;
-				showSlide();
-			});
-
-			$next.on('click', function() {
-				index = (index + 1) % total;
-				showSlide();
-			});
-
-			showSlide();
-
-		});
-
 })(jQuery);

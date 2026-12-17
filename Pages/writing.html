@@ -1,0 +1,80 @@
+---
+title: Writing
+description: Written works by Senne Lenaerts.
+permalink: /writing/
+redirect_from:
+  - /Writing.html
+styles:
+  - components/showcase
+  - pages/writing
+scripts:
+  - components/showcase
+---
+{%- comment -%} Each file in _writing/ is one work. `order` sorts them. {%- endcomment -%}
+{%- assign writing_works = site.writing | sort: "order" -%}
+<div id="main" class="alt">
+	<section id="written-works">
+		<div class="inner">
+			<header class="major">
+				<h2>Written Works</h2>
+			</header>
+			{%- if writing_works.size > 0 %}
+			<div class="work-gallery">
+				{%- for work in writing_works %}
+				<article class="work-card">
+					<button class="work-card-trigger" type="button" data-showcase-dialog="writing-{{ work.slug }}" aria-haspopup="dialog" aria-label="View details for {{ work.title | escape }}">
+						<span class="work-card-cover writing-card-cover">
+							{%- if work.cover and work.cover != "" %}
+							<img src="{{ work.cover | relative_url }}" alt="Cover of {{ work.title | escape }}" />
+							{%- else %}
+							<span class="icon solid fa-book-open" aria-hidden="true"></span>
+							<span>{{ work.title | escape }}</span>
+							{%- endif %}
+						</span>
+					</button>
+					<h3 class="work-card-title">{{ work.title | escape }}</h3>
+					{%- if work.status != "completed" %}<p class="status-label writing-status is-{{ work.status | replace: '_', '-' }}">{% include status-label.html status=work.status in_progress="Currently writing" %}</p>{% endif %}
+				</article>
+				{%- endfor %}
+			</div>
+			{%- else %}
+			<p>No written works have been added yet.</p>
+			{%- endif %}
+		</div>
+	</section>
+</div>
+
+{%- for work in writing_works %}
+<dialog class="showcase-dialog writing-dialog" id="writing-{{ work.slug }}" aria-labelledby="writing-{{ work.slug }}-title">
+	<div class="showcase-media writing-cover-panel">
+		<div class="writing-cover">
+			{%- if work.cover and work.cover != "" %}
+			<img src="{{ work.cover | relative_url }}" alt="Cover of {{ work.title | escape }}" />
+			{%- else %}
+			<span class="icon solid fa-book-open" aria-hidden="true"></span>
+			<span>{{ work.title | escape }}</span>
+			{%- endif %}
+		</div>
+	</div>
+	<div class="showcase-details">
+		<button class="showcase-dialog-close close-button button-plain" type="button" aria-label="Close writing details">&times;</button>
+		<p class="showcase-eyebrow eyebrow">{{ work.type | escape }}</p>
+		<h2 id="writing-{{ work.slug }}-title">{{ work.title | escape }}</h2>
+		{%- if work.status != "completed" %}<p class="status-label writing-status is-{{ work.status | replace: '_', '-' }}">{% include status-label.html status=work.status in_progress="Currently writing" %}</p>{% endif %}
+		{%- if work.duration and work.duration != "" %}
+		<dl class="showcase-meta writing-meta">
+			<div><dt>Duration</dt><dd>{{ work.duration | escape }}</dd></div>
+		</dl>
+		{%- endif %}
+		<div class="showcase-description">
+			<h3>About this work</h3>
+			{%- assign details = work.content | strip %}
+			{%- if details != "" %}
+			{{ details | markdownify }}
+			{%- else %}
+			<p>{{ work.summary | escape }}</p>
+			{%- endif %}
+		</div>
+	</div>
+</dialog>
+{%- endfor %}

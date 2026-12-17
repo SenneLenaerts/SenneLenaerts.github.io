@@ -14,6 +14,52 @@
 	text-transform: uppercase;
 }
 
+/* Smaller, wide-spaced eyebrow: carousel slides, About Me intro */
+.eyebrow--small {
+	margin-bottom: 0.75em;
+	font-size: 0.8em;
+	letter-spacing: 0.2em;
+}
+
+/*
+	Status label for work, writing and books. The class comes from
+	_includes/status-label.html; size and spacing are set per page.
+*/
+.status-label {
+	color: var(--color-text-secondary);
+	font-weight: 600;
+}
+
+.status-label.is-in-progress {
+	color: var(--color-text-status-in-progress);
+}
+
+.status-label.is-completed {
+	color: var(--color-text-status-completed);
+}
+
+/*
+	Plain button: removes the template's outlined button look, for icon and
+	arrow buttons that style themselves (carousel arrows and dots, close buttons,
+	gallery images, lightbox arrows).
+*/
+.button-plain {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	letter-spacing: 0;
+	line-height: 1;
+}
+
+.button-plain:hover,
+.button-plain:active,
+.button-plain:focus-visible {
+	background: transparent;
+	box-shadow: none;
+}
+
 .carousel-slide[hidden] {
 	display: none;
 }
@@ -64,17 +110,10 @@
 	width: 3.5rem;
 	min-width: 0;
 	height: 3.5rem;
-	margin: 0;
-	padding: 0;
-	border: 0;
 	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
 	color: var(--color-button-primary);
 	cursor: pointer;
 	font-size: 3.5rem;
-	letter-spacing: 0;
-	line-height: 1;
 	text-align: center;
 	text-transform: none;
 	transition: color 0.2s ease, transform 0.2s ease;
@@ -82,8 +121,6 @@
 
 .carousel-arrow:hover,
 .carousel-arrow:focus-visible {
-	background: transparent;
-	box-shadow: none;
 	color: var(--color-button-primary);
 	transform: scale(1.12);
 }
@@ -94,15 +131,7 @@
 }
 
 .carousel-arrow:active {
-	background: transparent;
-	box-shadow: none;
 	color: var(--color-button-active);
-}
-
-.carousel-eyebrow {
-	margin-bottom: 0.75em;
-	font-size: 0.8em;
-	letter-spacing: 0.2em;
 }
 
 .carousel-slide h4 {
@@ -116,13 +145,6 @@
 
 .carousel-controls {
 	margin-top: 0.75em;
-}
-
-.carousel-status {
-	display: block;
-	color: var(--color-text-secondary);
-	font-size: 0.9em;
-	text-align: center;
 }
 
 @media screen and (max-width: 480px) {

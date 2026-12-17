@@ -1,0 +1,53 @@
+{%- comment -%}
+	The media gallery for one project: trailer video, thumbnail and gallery, with
+	thumbnails added by assets/js/components/showcase.js.
+	Parameters: item (a project), autoplay (optional: play the first video when the page opens).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign first_gallery_item = item.gallery | first -%}
+{%- assign video_missing = true -%}{%- if item.video and item.video != "" %}{% assign video_missing = false %}{% endif -%}
+<div class="showcase-media" data-showcase-carousel{% if include.autoplay and include.autoplay != "" %} data-autoplay{% endif %} aria-label="{{ item.title | escape }} media gallery">
+	<div class="showcase-carousel-stage">
+		{%- assign has_media = false %}
+		{%- if item.video and item.video != "" %}
+		{%- assign has_media = true %}
+		<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="video" data-carousel-label="{{ item.title | escape }}">
+			<video class="showcase-carousel-video" muted loop playsinline preload="metadata" controls{% if item.poster and item.poster != "" %} poster="{{ item.poster | relative_url }}"{% elsif item.thumbnail and item.thumbnail != "" %} poster="{{ item.thumbnail | relative_url }}"{% endif %}>
+				<source src="{{ item.video | relative_url }}" type="video/mp4" />
+			</video>
+		</div>
+		{%- endif %}
+		{%- comment -%} With a trailer, the thumbnail is already its poster frame, so skip it as a slide. {%- endcomment -%}
+		{%- if item.thumbnail and item.thumbnail != "" and video_missing == true and first_gallery_item.image != item.thumbnail %}
+		{%- assign has_media = true %}
+		<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="image" data-carousel-label="{{ item.thumbnail_alt | default: item.title | escape }}">
+			<button class="showcase-image-button button-plain" type="button" data-gallery-image aria-label="View full-size image: {{ item.thumbnail_alt | default: item.title | escape }}">
+				<img src="{{ item.thumbnail | relative_url }}" alt="{{ item.thumbnail_alt | default: item.title | escape }}" />
+			</button>
+		</div>
+		{%- endif %}
+		{%- for gallery_item in item.gallery %}
+		{%- if gallery_item.video and gallery_item.video != "" %}
+		{%- assign has_media = true %}
+		<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="video" data-carousel-label="{{ gallery_item.alt | default: item.title | escape }}">
+			<video class="showcase-carousel-video" muted loop playsinline preload="metadata" controls{% if gallery_item.poster and gallery_item.poster != "" %} poster="{{ gallery_item.poster | relative_url }}"{% endif %}>
+				<source src="{{ gallery_item.video | relative_url }}" type="video/mp4" />
+			</video>
+		</div>
+		{%- elsif gallery_item.image and gallery_item.image != "" %}
+		{%- assign has_media = true %}
+		<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="image" data-carousel-label="{{ gallery_item.alt | default: item.title | escape }}">
+			<button class="showcase-image-button button-plain" type="button" data-gallery-image aria-label="View full-size image: {{ gallery_item.alt | default: item.title | escape }}">
+				<img src="{{ gallery_item.image | relative_url }}" alt="{{ gallery_item.alt | default: item.title | escape }}" loading="lazy" />
+			</button>
+		</div>
+		{%- endif %}
+		{%- endfor %}
+		{%- unless has_media %}
+		<div class="showcase-carousel-slide" data-carousel-slide data-carousel-kind="empty" data-carousel-label="No media added">
+			<span class="showcase-carousel-empty"><span class="icon regular fa-image" aria-hidden="true"></span>Add media</span>
+		</div>
+		{%- endunless %}
+	</div>
+	<div class="showcase-carousel-thumbnails" data-carousel-thumbnails role="group" aria-label="Choose gallery media"></div>
+</div>

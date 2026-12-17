@@ -1,0 +1,36 @@
+{%- comment -%}
+	A section of project cards. Each card links to the project's own page
+	(_layouts/project.html). Parameters: items, section_id, title, item_type.
+	Renders nothing when items is empty.
+{%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+{%- assign item_type = include.item_type | downcase -%}
+<section class="project-section" id="{{ include.section_id | escape }}">
+	<div class="inner">
+		<header class="major">
+			<h2>{{ include.title | escape }}</h2>
+		</header>
+		<div class="work-gallery">
+			{%- for item in include.items %}
+			<article class="work-card">
+				<a class="work-card-trigger" href="{{ item.url | relative_url }}" aria-label="Open {{ item_type }}: {{ item.title | escape }}">
+					{% include project-cover.html item=item %}
+				</a>
+				<h3 class="work-card-title"><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+				{%- if item.made_for and item.made_for != "" %}
+				<p class="project-audience">{{ item.made_for | escape }}</p>
+				{%- endif %}
+				{%- capture tags_text %}{% include join-list.html list=item.tags %}{% endcapture %}
+				{%- if tags_text != "" %}
+				<ul class="project-tags" aria-label="{{ include.item_type | escape }} contribution tags">
+					{%- for tag in item.tags %}{% if tag and tag != "" %}
+					<li>{{ tag | escape }}</li>
+					{%- endif %}{% endfor %}
+				</ul>
+				{%- endif %}
+			</article>
+			{%- endfor %}
+		</div>
+	</div>
+</section>
+{%- endif -%}

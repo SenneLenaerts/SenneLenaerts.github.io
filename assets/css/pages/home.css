@@ -267,6 +267,10 @@
 			-webkit-transition: opacity 1.5s ease, -webkit-transform 0.5s ease-out, -webkit-filter 0.5s ease, -webkit-filter 0.5s ease;
 			-ms-transition: opacity 1.5s ease, -ms-transform 0.5s ease-out, -ms-filter 0.5s ease, -webkit-filter 0.5s ease;
 			transition: opacity 1.5s ease, transform 0.5s ease-out, filter 0.5s ease, -webkit-filter 0.5s ease;
+			width: 100%;
+			max-width: none;
+			height: 100%;
+			min-height: 0;
 			padding: 0 !important;
 			position: relative;
 			z-index: 2;
@@ -477,19 +481,6 @@ body.is-preload #banner > .inner {
 #main .tiles article.secondary {
 		width: 40%;
 	}
-	@media screen and (max-width: 736px) {
-		#banner.major {
-			min-height: 24em;
-		}
-	}
-
-#banner > .inner {
-	width: 100%;
-	max-width: none;
-	height: 100%;
-	min-height: 0;
-	padding: 0;
-}
 .carousel--featured {
 	position: absolute;
 	z-index: 1;
@@ -586,13 +577,6 @@ body.is-preload #banner > .inner {
 .carousel--featured .carousel-meta p {
 	margin: 0;
 }
-.carousel--featured .carousel-status-label {
-	color: var(--color-text-status-in-progress);
-	font-weight: 600;
-}
-.carousel--featured .carousel-status-label--completed {
-	color: var(--color-text-status-completed);
-}
 .carousel--featured .carousel-status-label::before {
 	content: "·";
 	margin-right: 0.5em;
@@ -652,14 +636,8 @@ body.is-preload #banner > .inner {
 	width: 1.5em;
 	min-width: 0;
 	height: 1.5em;
-	margin: 0;
-	padding: 0;
-	border: 0;
 	border-radius: 50%;
-	background: transparent;
-	box-shadow: none;
 	font-size: 1em;
-	line-height: 1;
 }
 .carousel--featured .carousel-pagination button::before {
 	content: "";
@@ -673,14 +651,7 @@ body.is-preload #banner > .inner {
 	opacity: 0.4;
 	transform: translate(-50%, -50%);
 }
-.carousel--featured .carousel-pagination button:hover,
-.carousel--featured .carousel-pagination button:active {
-	background: transparent;
-	box-shadow: none;
-}
 .carousel--featured .carousel-pagination button:focus-visible {
-	background: transparent;
-	box-shadow: none;
 	outline: 2px solid var(--color-outline-primary);
 	outline-offset: 2px;
 }

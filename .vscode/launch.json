@@ -1,15 +1,12 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    // Start `bundle exec jekyll serve` in a terminal first, then use this to open the site.
     "version": "0.2.0",
     "configurations": [
-        
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open index.html",
-            "file": "c:\\Users\\Senne\\Desktop\\PersonalWork\\Portfolio\\Webside\\SenneLenaerts.github.io\\Pages\\index.html"
+            "name": "Open local site",
+            "url": "http://localhost:4000"
         }
     ]
 }

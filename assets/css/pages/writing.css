@@ -15,19 +15,9 @@
 
 .writing-status {
 	margin: 0 0 0.75em;
-	color: var(--color-text-secondary);
 	font-size: 0.8em;
-	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-}
-
-.writing-status.is-in-progress {
-	color: var(--color-text-status-in-progress);
-}
-
-.writing-status.is-completed {
-	color: var(--color-text-status-completed);
 }
 
 .writing-dialog .writing-cover-panel {
@@ -57,12 +47,6 @@
 .writing-cover .icon {
 	color: var(--color-button-hover);
 	font-size: 2em;
-}
-
-.writing-dialog-type {
-	margin: 0 3em 0.75em 0;
-	font-size: 0.75em;
-	letter-spacing: 0.18em;
 }
 
 .writing-dialog .writing-status {

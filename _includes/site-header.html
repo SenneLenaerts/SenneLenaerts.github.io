@@ -1,25 +1,26 @@
 <header id="header"{% if include.home %} class="alt"{% endif %}>
-	<a href="index.html" class="logo"><strong>Portfolio</strong> <span>Senne Lenaerts</span></a>
-	<span class="header-roles">Game Designer <span aria-hidden="true">/</span> Game Developer <span aria-hidden="true">/</span> Author</span>
+	<a href="{{ '/' | relative_url }}" class="logo"><strong>Portfolio</strong> <span>{{ site.author.name }}</span></a>
+	<span class="header-roles">{% for role in site.author.roles %}{{ role }}{% unless forloop.last %} <span aria-hidden="true">/</span> {% endunless %}{% endfor %}</span>
 	<span class="header-divider" aria-hidden="true"></span>
 	<nav class="header-navigation" aria-label="Primary navigation">
-		<a href="index.html">Home</a>
-		<a href="AboutMe.html">About Me</a>
+		{%- for item in site.navigation %}
+		{%- if item.children %}
 		<div class="header-work-menu">
-			<button class="header-work-trigger" type="button" aria-haspopup="true" aria-expanded="false">Work</button>
-			<ul class="header-work-list" aria-label="Projects">
-				<li><a href="Projects.html#projects-list">Game Projects</a></li>
-				<li><a href="Writing.html#written-works">Writing</a></li>
+			<button class="header-work-trigger" type="button" aria-haspopup="true" aria-expanded="false">{{ item.title }}</button>
+			<ul class="header-work-list" aria-label="{{ item.title }}">
+				{%- for child in item.children %}
+				<li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+				{%- endfor %}
 			</ul>
 		</div>
+		{%- else %}
+		<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+		{%- endif %}
+		{%- endfor %}
 	</nav>
 	<span class="header-divider" aria-hidden="true"></span>
 	<div class="header-contact-menu">
 		<button class="header-contact-trigger" type="button" aria-haspopup="true" aria-expanded="false">Contact</button>
-		<ul class="header-contact-list icons" aria-label="Contact links">
-			<li><a href="https://github.com/SenneLenaerts" target="_blank" rel="noopener noreferrer" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-			<li><a href="https://www.linkedin.com/in/senne-lenaerts-680a812a0/" target="_blank" rel="noopener noreferrer" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-			<li><a href="mailto:senne.lenaerts04@gmail.com" class="icon solid alt fa-envelope"><span class="label">Email</span></a></li>
-		</ul>
+		{% include social-links.html class="header-contact-list icons" label="Contact links" %}
 	</div>
 </header>

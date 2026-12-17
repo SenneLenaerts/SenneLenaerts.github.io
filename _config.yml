@@ -1,0 +1,76 @@
+# Site-wide settings. Restart `jekyll serve` after changing this file.
+
+title: Senne Lenaerts
+description: "Portfolio of Senne Lenaerts: game designer and developer with a love and passion for games and literature."
+url: "https://sennelenaerts.github.io"
+baseurl: ""
+lang: en
+# Default link-preview image, used when a page or project sets no `image`.
+og_image: /ContentFiles/banner.jpg
+
+author:
+  name: Senne Lenaerts
+  roles:
+    - Game Designer
+    - Game Developer
+    - Author
+
+# Shown in the header Contact menu and the footer, in this order.
+social:
+  - name: GitHub
+    url: https://github.com/SenneLenaerts
+    icon: brands fa-github
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/senne-lenaerts-680a812a0/
+    icon: brands fa-linkedin-in
+  - name: Email
+    url: mailto:senne.lenaerts04@gmail.com
+    icon: solid fa-envelope
+
+# Main navigation. `children` builds a dropdown.
+navigation:
+  - title: Home
+    url: /
+  - title: About Me
+    url: /about/
+  - title: Work
+    children:
+      - title: Game Projects
+        url: /projects/
+      - title: Writing
+        url: /writing/
+
+# One Markdown file per item. Copy _projects/_template.md or _writing/_template.md to start a new one.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  writing:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      type: projects
+    values:
+      layout: project
+      styles:
+        - components/showcase
+        - pages/project
+      scripts:
+        - components/showcase
+
+plugins:
+  - jekyll-redirect-from
+
+exclude:
+  - README.md
+  - LICENSE.txt
+  - Gemfile
+  - Gemfile.lock
+  - .vscode
+  - .github
+  - _Ignore

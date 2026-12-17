@@ -1,154 +1,104 @@
 ---
-layout: null
-permalink: /index.html
+description: "Portfolio of Senne Lenaerts: game designer & developer with a love and passion for games and literature."
+permalink: /
+home: true
+styles:
+  - pages/home
+scripts:
+  - components/carousel
+  - pages/home
 ---
-<!DOCTYPE HTML>
-<html lang="en">
-	<head>
-		<title>Portfolio | Senne Lenaerts</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Portfolio of Senne Lenaerts: Game designer &amp; developer with a love and passion for games and literature." />
+{%- comment -%}
+	The carousel shows every project in _projects/ and every work in _writing/ that has
+	`featured: true`, sorted by `featured_order`.
+{%- endcomment -%}
+{%- assign featured_projects = site.projects | where: "featured", true -%}
+{%- assign featured_writing = site.writing | where: "featured", true -%}
+{%- assign featured_items = featured_projects | concat: featured_writing | sort: "featured_order" -%}
 
-		<!-- Link preview -->
-		<meta property="og:title" content="Senne Lenaerts | Portfolio" />
-		<meta property="og:description" content="Portfolio of Senne Lenaerts: Game designer &amp; developer." />
-		<meta property="og:image" content="https://SenneLenaerts.github.io/ContentFiles/banner.jpg" />
-		<meta property="og:type" content="website" />
-		
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<link rel="stylesheet" href="../assets/css/pages/home.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				{% include site-header.html home=true %}
-
-				<!-- Banner -->
-				<section id="banner" class="major">
-						<div class="inner">
-							{% assign featured_items = "" | split: "" %}
-							{% for entry in site.data.featured_work %}
-								{% if entry.status == "in_progress" or entry.status == "completed" %}
-									{% assign featured_items = featured_items | push: entry %}
-								{% endif %}
-							{% endfor %}
-							{% if featured_items.size > 0 %}
-							<div class="carousel carousel--featured" data-carousel data-carousel-interval="20000" aria-label="Featured work">
-								<div class="carousel-track">
-									{% for item in featured_items %}
-									<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ featured_items.size }}"{% unless forloop.first %} hidden{% endunless %}{% if item.background_image %} style="--carousel-background-image: url('{{ item.background_image | relative_url }}');"{% endif %}>
-										{% if item.video %}
-										<video class="carousel-media carousel-video{% if item.media_fit == 'cover' %} carousel-media--cover{% endif %}" muted loop playsinline preload="metadata" aria-hidden="true"{% if item.poster %} poster="{{ item.poster | relative_url }}"{% endif %}>
-											<source src="{{ item.video | relative_url }}" />
-										</video>
-										{% elsif item.image %}
-										<img class="carousel-media{% if item.media_fit == 'cover' %} carousel-media--cover{% endif %}" src="{{ item.image | relative_url }}" alt="" />
-										{% endif %}
-										<div class="carousel-info">
-											<h3 class="carousel-title">{{ item.title | escape }}</h3>
-											<div class="carousel-meta">
-												<p class="eyebrow carousel-eyebrow">{{ item.type | escape }}</p>
-												<p class="carousel-status-label{% if item.status == 'completed' %} carousel-status-label--completed{% endif %}">{{ item.status_label | default: "In Progress" }}</p>
-											</div>
-											<p class="carousel-description">{{ item.description | escape }}</p>
-										</div>
-										<div class="carousel-more">
-											<a class="button" href="{{ item.url | relative_url }}">Learn more</a>
-										</div>
-									</article>
-									{% endfor %}
-								</div>
-								{% if featured_items.size > 1 %}
-								<div class="carousel-controls" role="group" aria-label="Featured work slides">
-									<button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous work">&lsaquo;</button>
-									<button class="carousel-arrow" type="button" data-carousel-next aria-label="Next work">&rsaquo;</button>
-								</div>
-								<div class="carousel-pagination" role="group" aria-label="Choose featured work">
-									{% for item in featured_items %}
-									<button type="button" data-carousel-slide="{{ forloop.index0 }}" aria-label="Show {{ forloop.index }} of {{ featured_items.size }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
-									{% endfor %}
-								</div>
-								{% endif %}
-							</div>
-							{% endif %}
+<!-- Banner -->
+<section id="banner" class="major">
+	<div class="inner">
+		{%- if featured_items.size > 0 %}
+		<div class="carousel carousel--featured" data-carousel data-carousel-interval="20000" aria-label="Featured work">
+			<div class="carousel-track">
+				{%- for item in featured_items %}
+				{%- if item.collection == "writing" %}
+					{%- assign item_type = item.type | default: "Writing" %}
+					{%- assign item_url = "/writing/" | append: "#written-works" %}
+					{%- assign item_media = item.cover %}
+				{%- else %}
+					{%- assign item_type = item.kind | capitalize %}
+					{%- assign item_url = item.url %}
+					{%- assign item_media = item.thumbnail %}
+				{%- endif %}
+				<article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ featured_items.size }}"{% unless forloop.first %} hidden{% endunless %}>
+					{%- if item.video and item.video != "" %}
+					<video class="carousel-media carousel-video carousel-media--cover" muted loop playsinline preload="metadata" aria-hidden="true"{% if item.poster and item.poster != "" %} poster="{{ item.poster | relative_url }}"{% endif %}>
+						<source src="{{ item.video | relative_url }}" type="video/mp4" />
+					</video>
+					{%- elsif item_media and item_media != "" %}
+					<img class="carousel-media carousel-media--cover" src="{{ item_media | relative_url }}" alt="" />
+					{%- endif %}
+					<div class="carousel-info">
+						<h3 class="carousel-title">{{ item.title | escape }}</h3>
+						<div class="carousel-meta">
+							<p class="eyebrow eyebrow--small carousel-eyebrow">{{ item_type | escape }}</p>
+							{%- if item.status != "completed" %}<p class="status-label is-{{ item.status | replace: '_', '-' }} carousel-status-label">{% include status-label.html status=item.status %}</p>{% endif %}
 						</div>
-				</section>
-
-				<!-- Main -->
-				<div id="main">
-					<section id="one" class="tiles">
-						<article class="featured">
-							<span class="image">
-								<img src="/ContentFiles/pic03.jpg" alt="" />
-							</span>
-							<header class="major">
-								<h3><a href="Projects.html" class="link">Game Projects</a></h3>
-								<p>Game Projects I've worked on</p>
-							</header>
-						</article>
-							<article class="secondary">
-							<span class="image">
-								<img src="/ContentFiles/pic02.jpg" alt="" />
-							</span>
-							<header class="major">
-								<h3><a href="Writing.html" class="link">Writing</a></h3>
-								<p>Written works and worldbuilding</p>
-							</header>
-						</article>
-						<article>
-							<span class="image">
-								<img src="/ContentFiles/pic01.jpg" alt="" />
-							</span>
-							<header class="major">
-								<h3><a href="AboutMe.html" class="link">About Me</a></h3>
-								<p>Who am I?</p>
-							</header>
-						</article>
-
-					</section>
-				</div>
-
-				<!-- Contact -->
-				<!-- <section id="contact">
-					<div class="inner">
-						<section class="contact-options">
-							<header class="major">
-								<h2>Get in touch</h2>
-							</header>
-							<div class="contact-methods">
-								<div class="contact-method">
-									<span class="icon solid alt fa-envelope"></span>
-									<h3>Email</h3>
-									<a href="mailto:senne.lenaerts04@gmail.com">senne.lenaerts04@gmail.com</a>
-								</div>
-								<div class="contact-method">
-									<span class="icon brands alt fa-linkedin-in"></span>
-									<h3>LinkedIn</h3>
-									<a href="https://www.linkedin.com/in/senne-lenaerts-680a812a0/" target="_blank" rel="noopener noreferrer">Senne Lenaerts</a>
-								</div>
-							</div>
-						</section>
+						<p class="carousel-description">{{ item.summary | escape }}</p>
 					</div>
-				</section> -->
-
-				{% include site-footer.html %}
-
+					<div class="carousel-more">
+						<a class="button" href="{{ item_url | relative_url }}">Learn more</a>
+					</div>
+				</article>
+				{%- endfor %}
 			</div>
+			{%- if featured_items.size > 1 %}
+			<div class="carousel-controls" role="group" aria-label="Featured work slides">
+				<button class="carousel-arrow button-plain" type="button" data-carousel-previous aria-label="Previous work">&lsaquo;</button>
+				<button class="carousel-arrow button-plain" type="button" data-carousel-next aria-label="Next work">&rsaquo;</button>
+			</div>
+			<div class="carousel-pagination" role="group" aria-label="Choose featured work">
+				{%- for item in featured_items %}
+				<button class="button-plain" type="button" data-carousel-slide="{{ forloop.index0 }}" aria-label="Show {{ forloop.index }} of {{ featured_items.size }}"{% if forloop.first and forloop.first != "" %} aria-current="true"{% endif %}></button>
+				{%- endfor %}
+			</div>
+			{%- endif %}
+		</div>
+		{%- endif %}
+	</div>
+</section>
 
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/jquery.scrolly.min.js"></script>
-			<script src="../assets/js/jquery.scrollex.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-			<script src="../assets/js/pages/home.js"></script>
-
-	</body>
-</html>
+<!-- Main -->
+<div id="main">
+	<section id="one" class="tiles">
+		<article class="featured">
+			<span class="image">
+				<img src="{{ '/ContentFiles/pic03.jpg' | relative_url }}" alt="" />
+			</span>
+			<header class="major">
+				<h3><a href="{{ '/projects/' | relative_url }}" class="link">Game Projects</a></h3>
+				<p>Game Projects I've worked on</p>
+			</header>
+		</article>
+		<article class="secondary">
+			<span class="image">
+				<img src="{{ '/ContentFiles/pic02.jpg' | relative_url }}" alt="" />
+			</span>
+			<header class="major">
+				<h3><a href="{{ '/writing/' | relative_url }}" class="link">Writing</a></h3>
+				<p>Written works and worldbuilding</p>
+			</header>
+		</article>
+		<article>
+			<span class="image">
+				<img src="{{ '/ContentFiles/pic01.jpg' | relative_url }}" alt="" />
+			</span>
+			<header class="major">
+				<h3><a href="{{ '/about/' | relative_url }}" class="link">About Me</a></h3>
+				<p>Who am I?</p>
+			</header>
+		</article>
+	</section>
+</div>

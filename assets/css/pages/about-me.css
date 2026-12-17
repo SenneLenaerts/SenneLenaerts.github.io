@@ -230,23 +230,14 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	right: 0.5em;
 	width: 2.5em;
 	height: 2.5em;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
 	color: var(--color-text-secondary);
 	cursor: pointer;
 	font-size: 1.5em;
-	line-height: 1;
-	letter-spacing: 0;
 }
 
 .gaming-detail-close:hover,
 .gaming-detail-close:focus-visible,
 .gaming-detail-close:active {
-	background: transparent;
-	box-shadow: none;
 	color: var(--color-text-primary);
 }
 
@@ -318,14 +309,6 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	text-transform: uppercase;
 }
 
-.about-book-status.is-completed {
-	color: var(--color-text-status-completed);
-}
-
-.about-book-status.is-currently-reading {
-	color: var(--color-text-status-in-progress);
-}
-
 .about-book-copy p {
 	margin-bottom: 0;
 }
@@ -384,10 +367,6 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	order: 1;
 }
 
-.carousel--music .about-album-card.is-current {
-	order: 2;
-}
-
 .carousel--music .about-album-card.is-next {
 	order: 3;
 }
@@ -407,6 +386,7 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 }
 
 .carousel--music .about-album-card.is-current {
+	order: 2;
 	flex: 0 0 38%;
 	opacity: 1;
 	transform: scale(1);
@@ -458,12 +438,6 @@ max-width: 42em;
 
 .about-copy p:last-child {
 margin-bottom: 0;
-}
-
-.about-copy .about-eyebrow {
-margin-bottom: 0.75em;
-font-size: 0.8em;
-letter-spacing: 0.2em;
 }
 
 @media screen and (max-width: 736px) {
