@@ -1,3 +1,30 @@
+/* One content width for the whole About page: the intro, the interest picker
+   and every interest panel line up. Change it here. */
+#main {
+	--about-width: 72em;
+}
+
+/* Less space at the screen edges than other pages, so the content can be wider. */
+#main > * > .inner {
+	max-width: var(--about-width);
+	width: calc(100% - 4em);
+}
+
+@media screen and (max-width: 736px) {
+	#main > * > .inner {
+		width: calc(100% - 2em);
+	}
+}
+
+.about-intro,
+.gaming-showcase,
+#interests .carousel {
+	width: min(100%, var(--about-width));
+	max-width: none;
+	margin-right: auto;
+	margin-left: auto;
+}
+
 /* About page introduction */
 
 .about-intro {
@@ -7,7 +34,8 @@ display: grid;
 grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
 gap: clamp(2em, 6vw, 5em);
 align-items: center;
-margin: 1.5em 0 1em;
+margin-top: 1.5em;
+margin-bottom: 1em;
 padding: clamp(1.5em, 4vw, 3.5em);
 border: 1px solid var(--color-carousel-accent-border);
 border-left: 4px solid var(--color-carousel-accent);
@@ -19,11 +47,19 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	border-radius: 0.5em;
 }
 
+/* Gaming 3x3: the grid fills its box. Tiles are landscape; to change their
+   shape, change --gaming-tile-ratio (images are cropped to fit, from the centre).
+   Best image size for 16 / 9: 1280 x 720 (or 640 x 360). */
+.gaming-showcase {
+	--gaming-tile-ratio: 16 / 9;
+}
+
 .gaming-gallery {
 	display: grid;
+	align-content: start;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75em;
-	width: min(100%, 32em);
+	gap: 1em;
+	width: 100%;
 	margin: 0 auto;
 	position: relative;
 	z-index: 1;
@@ -41,17 +77,10 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 }
 
 .gaming-showcase {
-	width: min(100%, 42em);
-	margin: 0 auto;
 	padding: clamp(1em, 3vw, 2em);
 	border: 1px solid var(--color-carousel-accent-border);
 	background: var(--color-panel-subtle);
 	box-shadow: 0 1em 2.5em var(--color-panel-shadow);
-	transition: width 0.45s ease;
-}
-
-.gaming-showcase.is-detail-open {
-	width: min(100%, 64em);
 }
 
 .gaming-showcase-content {
@@ -63,8 +92,8 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 }
 
 .gaming-showcase-content.is-detail-open {
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	align-items: stretch;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	align-items: start;
 	gap: clamp(1em, 3vw, 2em);
 }
 
@@ -88,10 +117,6 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 
 	.gaming-showcase {
 		padding: 1em;
-	}
-
-	.gaming-showcase.is-detail-open {
-		width: 100%;
 	}
 
 	.gaming-showcase-content.is-detail-open {
@@ -122,7 +147,7 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	width: 100%;
 	min-width: 0;
 	height: auto;
-	aspect-ratio: 1;
+	aspect-ratio: var(--gaming-tile-ratio);
 	margin: 0;
 	padding: 0;
 	overflow: hidden;
@@ -487,7 +512,17 @@ margin-bottom: 0;
 
 }
 
-/* Hobbies & interests picker: Pages/about.html, assets/js/pages/about-me.js */
+/* Gallery stays in view while a long game description is read beside it. */
+@media screen and (min-width: 737px) {
+	.gaming-showcase-content.is-detail-open .gaming-gallery {
+		position: sticky;
+		top: 5em;
+	}
+}
+
+/* "Parts of me" picker: Pages/about.html, assets/js/pages/about-me.js.
+   Each card shows its image behind a dark fade; the selected card grows,
+   turns gold and shows its tagline. */
 
 .interests-heading {
 	margin-right: auto;
@@ -500,60 +535,74 @@ margin-bottom: 0;
 }
 
 .interests-picker {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5em;
+	width: min(100%, var(--about-width));
 	margin: 0 auto 2.5em;
 }
 
 .interests-track {
 	display: flex;
-	gap: 1em;
-	min-width: 0;
-	padding: 0.75em 0.25em;
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	scrollbar-width: none;
-}
-
-.interests-track::-webkit-scrollbar {
-	display: none;
+	gap: 0.75em;
+	height: 15em;
 }
 
 .interest-card {
 	display: flex;
-	flex: 0 0 9.5em;
-	flex-direction: column;
-	gap: 0.6em;
-	height: auto;
+	flex: 1 1 0;
+	align-items: flex-end;
+	position: relative;
+	min-width: 0;
+	height: 100%;
 	margin: 0;
-	padding: 0.6em;
+	padding: 1.25em;
+	overflow: hidden;
 	border: 1px solid var(--color-divider);
 	border-radius: 0.25em;
-	background: var(--color-panel-subtle);
+	background: var(--color-panel-background);
 	box-shadow: none;
-	color: var(--color-text-secondary);
-	cursor: pointer;
-	line-height: 1.2;
-	letter-spacing: 0.15em;
-	opacity: 0.65;
-	scroll-snap-align: center;
-	text-transform: uppercase;
-	transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
-}
-
-.interest-card:hover {
-	opacity: 1;
 	color: var(--color-text-primary);
+	cursor: pointer;
+	font: inherit;
+	letter-spacing: normal;
+	line-height: 1.2;
+	text-align: left;
+	text-transform: none;
+	white-space: normal;
+	transition: flex-grow 0.45s ease, border-color 0.3s ease;
 }
 
-.interest-card.is-selected,
+/* The image and the dark fade over it. */
+.interest-card::before,
+.interest-card::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	transition: opacity 0.45s ease, transform 0.6s ease, filter 0.45s ease;
+}
+
+.interest-card::before {
+	background: var(--interest-image) center / cover no-repeat;
+	filter: grayscale(0.85) brightness(0.55);
+	opacity: 0.7;
+}
+
+.interest-card::after {
+	background: linear-gradient(to top, var(--color-page-background) 5%, transparent 75%);
+}
+
+.interest-card:hover::before {
+	filter: grayscale(0.3) brightness(0.7);
+	opacity: 0.9;
+}
+
 .interest-card[aria-selected="true"] {
+	flex-grow: 2.4;
 	border-color: var(--color-carousel-accent);
-	color: var(--color-button-hover);
+}
+
+.interest-card[aria-selected="true"]::before {
+	filter: none;
 	opacity: 1;
-	transform: translateY(-0.25em);
+	transform: scale(1.04);
 }
 
 .interest-card:focus-visible {
@@ -561,28 +610,73 @@ margin-bottom: 0;
 	outline-offset: 2px;
 }
 
-.interest-card-image {
-	display: block;
-	width: 100%;
-	aspect-ratio: 1;
-	border-radius: 0.15em;
-	object-fit: cover;
+.interest-card-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	position: relative;
+	z-index: 1;
+	min-width: 0;
 }
 
 .interest-card-title {
-	font-size: 0.8em;
+	color: var(--color-text-secondary);
+	font-size: 0.7em;
 	font-weight: 600;
-	text-align: center;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.interest-card-label {
+	font-size: 1.35em;
+	font-weight: 600;
+	transition: color 0.3s ease;
+}
+
+.interest-card[aria-selected="true"] .interest-card-title,
+.interest-card[aria-selected="true"] .interest-card-label {
+	color: var(--color-button-hover);
+}
+
+.interest-card-tagline {
+	max-height: 0;
+	overflow: hidden;
+	color: var(--color-text-secondary);
+	font-size: 0.85em;
+	line-height: 1.5;
+	opacity: 0;
+	transition: max-height 0.45s ease, opacity 0.3s ease;
+}
+
+.interest-card[aria-selected="true"] .interest-card-tagline {
+	max-height: 4.5em;
+	opacity: 1;
 }
 
 @media screen and (max-width: 736px) {
-	.interests-picker .carousel-arrow {
-		flex-basis: 2rem;
-		width: 2rem;
-		font-size: 2.5rem;
+	/* Stacked: one row per part, the selected one taller. */
+	.interests-track {
+		flex-direction: column;
+		height: auto;
 	}
 
 	.interest-card {
-		flex-basis: 7em;
+		flex: 0 0 auto;
+		height: 4.5em;
+		padding: 1em;
+		transition: height 0.45s ease, border-color 0.3s ease;
+	}
+
+	.interest-card[aria-selected="true"] {
+		height: 9em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.interest-card,
+	.interest-card::before,
+	.interest-card::after,
+	.interest-card-tagline {
+		transition: none;
 	}
 }

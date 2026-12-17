@@ -1,17 +1,25 @@
 profile_image: "/ContentFiles/Pictures - Self/PicSelf.jpeg"
 
-# The hobbies & interests picker on the About page, in this order. `id` links a
+# The "parts of me" picker on the About page, in this order. `label` is the
+# big name on the card, `title` the small one above it, `tagline` shows on the
+# selected card. `id` links a
 # card to its panel in Pages/about.html (<div ... data-interest-panel="<id>">):
 # to add an interest, add an entry here and a matching panel there.
 interests:
   - id: gaming
     title: "Gaming"
+    label: "The Gamer"
+    tagline: "The games that shaped how I think about design."
     image: "/ContentFiles/GameCoverArt/Bloodborne_cover.png"
   - id: reading
     title: "Reading"
+    label: "The Reader"
+    tagline: "Stories that stuck with me."
     image: "/ContentFiles/BookCoverArt/TheOdyssey_cover.jpg"
   - id: music
     title: "Music"
+    label: "The Listener"
+    tagline: "What's playing while I work and write."
     image: "/ContentFiles/MusicCoverArt/OkComputer_cover.jpg"
 
 games:

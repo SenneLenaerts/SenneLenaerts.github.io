@@ -57,9 +57,9 @@
 
 		});
 
-	// Hobbies & interests picker: the selected card shows its panel.
-	// Arrows (and the left/right keys on a card) move to the previous/next
-	// interest, wrapping around. A link to #interest-<id> opens that interest.
+	// "Parts of me" picker: the selected card shows its panel. The arrow keys
+	// on a card move to the previous/next part, wrapping around. A link to
+	// #interest-<id> opens that part.
 		document.querySelectorAll('[data-interests]').forEach(function(picker) {
 
 			var cards = Array.from(picker.querySelectorAll('[data-interest]'));
@@ -85,8 +85,6 @@
 						panel.hidden = !isSelected;
 				});
 
-				cards[index].scrollIntoView({ block: 'nearest', inline: 'center', behavior: PortfolioMedia.prefersReducedMotion ? 'auto' : 'smooth' });
-
 				if (moveFocus)
 					cards[index].focus();
 
@@ -95,17 +93,12 @@
 			cards.forEach(function(card, i) {
 				card.addEventListener('click', function() { select(i, false); });
 				card.addEventListener('keydown', function(event) {
-					if (event.key === 'ArrowRight') { event.preventDefault(); select(index + 1, true); }
-					else if (event.key === 'ArrowLeft') { event.preventDefault(); select(index - 1, true); }
+					if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); select(index + 1, true); }
+					else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); select(index - 1, true); }
 					else if (event.key === 'Home') { event.preventDefault(); select(0, true); }
 					else if (event.key === 'End') { event.preventDefault(); select(cards.length - 1, true); }
 				});
 			});
-
-			var previous = picker.querySelector('[data-interests-previous]');
-			var next = picker.querySelector('[data-interests-next]');
-			if (previous) previous.addEventListener('click', function() { select(index - 1, false); });
-			if (next) next.addEventListener('click', function() { select(index + 1, false); });
 
 			// Open the interest named in the address, e.g. /about/#interest-music.
 			var fromHash = cards.findIndex(function(card) {
