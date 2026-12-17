@@ -10,8 +10,6 @@ layout: default
 	Stylesheets and scripts are set for all projects under `defaults` in _config.yml.
 {%- endcomment -%}
 {%- assign kind_label = page.kind | capitalize -%}
-{%- assign kind_plural = kind_label | append: "s" -%}
-{%- if page.kind == "project" %}{% assign section_anchor = "projects-list" %}{% else %}{% assign section_anchor = "prototypes" %}{% endif -%}
 {%- assign capsule = page.thumbnail | default: page.poster -%}
 {%- comment -%} Lists as text, so blank entries ("" or empty lines) are skipped. {%- endcomment -%}
 {%- capture tags_text %}{% include join-list.html list=page.tags %}{% endcapture -%}
@@ -23,8 +21,6 @@ layout: default
 		<div class="inner">
 			<nav class="project-breadcrumb" aria-label="Breadcrumb">
 				<a href="{{ '/projects/' | relative_url }}">Projects</a>
-				<span aria-hidden="true">&rsaquo;</span>
-				<a href="{{ '/projects/' | append: '#' | append: section_anchor | relative_url }}">{{ kind_plural }}</a>
 				<span aria-hidden="true">&rsaquo;</span>
 				<span aria-current="page">{{ page.title | escape }}</span>
 			</nav>

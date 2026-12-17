@@ -1,0 +1,187 @@
+/*
+	A single written work: _layouts/writing.html
+	Reuses the breadcrumb, facts table, section titles and tags from
+	pages/project.css and components/showcase.css.
+	Layout: cover + title/logline/facts, synopsis, excerpt, more writing.
+*/
+
+.writing-page {
+	padding: 3.5em 0 2em;
+}
+
+/* Cover and key facts */
+
+.writing-hero {
+	display: grid;
+	grid-template-columns: minmax(12em, 18em) minmax(0, 1fr);
+	gap: clamp(1.5em, 4vw, 3.5em);
+	align-items: start;
+	margin-top: 1em;
+}
+
+/* Book-style cover: the image, or a placeholder with the title. */
+.writing-book {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	position: relative;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	padding: 1.5em;
+	overflow: hidden;
+	border: 1px solid var(--color-carousel-accent-border);
+	border-radius: 0.15em 0.4em 0.4em 0.15em;
+	background: linear-gradient(145deg, var(--color-panel-background), var(--color-page-background) 80%);
+	box-shadow: 0 1.25em 2.5em var(--color-panel-shadow), inset 0.6em 0 0.8em -0.4em rgba(0, 0, 0, 0.6);
+	color: var(--color-text-primary);
+	font-size: 1.15em;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.writing-book img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.writing-book .icon {
+	color: var(--color-button-hover);
+	font-size: 2em;
+}
+
+.writing-hero-info {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9em;
+	min-width: 0;
+}
+
+.writing-type {
+	margin: 0;
+	color: var(--color-text-worktype);
+}
+
+.writing-title {
+	margin: 0;
+	font-size: clamp(2em, 4.5vw, 3em);
+	line-height: 1.15;
+}
+
+.writing-hero-info .writing-status {
+	margin: 0;
+}
+
+.writing-logline {
+	max-width: 40em;
+	margin: 0.25em 0;
+	color: var(--color-text-secondary);
+	font-size: 1.15em;
+	font-style: italic;
+	line-height: 1.6;
+}
+
+.writing-facts {
+	max-width: 30em;
+	padding: 1em 0;
+	border-top: 1px solid var(--color-divider);
+	border-bottom: 1px solid var(--color-divider);
+}
+
+.writing-tags {
+	justify-content: flex-start;
+	margin: 0;
+}
+
+.writing-links {
+	margin: 0.5em 0 0;
+}
+
+/* Synopsis, excerpt and more writing */
+
+.writing-section {
+	margin-top: 3em;
+}
+
+.writing-synopsis {
+	max-width: 44em;
+	line-height: 1.8;
+}
+
+/* The excerpt reads like a printed page. */
+.writing-excerpt {
+	max-width: 44em;
+	padding: clamp(1.5em, 4vw, 3em);
+	border-left: 4px solid var(--color-carousel-accent);
+	background: var(--color-panel-background);
+	box-shadow: 0 1em 2.5em var(--color-panel-shadow);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.05em;
+	line-height: 1.85;
+}
+
+.writing-excerpt p {
+	margin-bottom: 1em;
+	text-indent: 1.5em;
+}
+
+.writing-excerpt p:first-child {
+	text-indent: 0;
+}
+
+.writing-excerpt p:last-child {
+	margin-bottom: 0;
+}
+
+.writing-more-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9em, 11em));
+	gap: 1.5em;
+}
+
+.writing-more-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+	border-bottom: 0;
+	color: var(--color-text-primary);
+}
+
+.writing-more-card .writing-book {
+	margin-bottom: 0.4em;
+	font-size: 0.9em;
+	transition: transform 0.2s ease;
+}
+
+.writing-more-card:hover .writing-book {
+	transform: translateY(-0.25em);
+}
+
+.writing-more-title {
+	font-weight: 600;
+}
+
+.writing-more-meta {
+	color: var(--color-text-secondary);
+	font-size: 0.8em;
+}
+
+@media screen and (max-width: 736px) {
+	.writing-page {
+		padding-top: 2em;
+	}
+
+	.writing-hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.writing-hero .writing-book {
+		width: min(60%, 14em);
+		margin: 0 auto;
+	}
+}

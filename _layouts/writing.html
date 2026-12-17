@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- comment -%}
+	The page for one written work in _writing/, laid out like a book page:
+	cover beside the title, logline and a facts table; then the synopsis, an
+	optional excerpt set like a printed page, and other written works.
+	Front matter fields are listed in _writing/_template.md; the Markdown body
+	becomes the synopsis. Styles are set under `defaults` in _config.yml.
+{%- endcomment -%}
+{%- capture tags_text %}{% include join-list.html list=page.tags %}{% endcapture -%}
+{%- capture links_text %}{% for link in page.links %}{% if link.url and link.url != "" %}x{% endif %}{% endfor %}{% endcapture -%}
+{%- assign excerpt_text = page.excerpt_text | strip -%}
+<div id="main" class="alt">
+	<article class="writing-page">
+		<div class="inner">
+			<nav class="project-breadcrumb" aria-label="Breadcrumb">
+				<a href="{{ '/writing/' | relative_url }}">Writing</a>
+				<span aria-hidden="true">&rsaquo;</span>
+				<span aria-current="page">{{ page.title | escape }}</span>
+			</nav>
+
+			<!-- Cover and key facts -->
+			<div class="writing-hero">
+				{% include writing-cover.html work=page class="writing-book" %}
+				<div class="writing-hero-info">
+					{%- if page.type and page.type != "" %}<p class="eyebrow writing-type">{{ page.type | escape }}</p>{% endif %}
+					<h1 class="writing-title">{{ page.title | escape }}</h1>
+					{%- if page.status != "completed" %}
+					<p class="status-label writing-status is-{{ page.status | replace: '_', '-' }}">{% include status-label.html status=page.status in_progress="Currently writing" %}</p>
+					{%- endif %}
+					{%- if page.summary and page.summary != "" %}
+					<p class="writing-logline">{{ page.summary | escape }}</p>
+					{%- endif %}
+					<dl class="project-quick-facts writing-facts">
+						{%- if page.genre and page.genre != "" %}<div><dt>Genre</dt><dd>{{ page.genre | escape }}</dd></div>{% endif %}
+						{%- if page.series and page.series != "" %}<div><dt>Series</dt><dd>{{ page.series | escape }}</dd></div>{% endif %}
+						{%- if page.audience and page.audience != "" %}<div><dt>Audience</dt><dd>{{ page.audience | escape }}</dd></div>{% endif %}
+						{%- if page.word_count and page.word_count != "" %}<div><dt>Length</dt><dd>{{ page.word_count | escape }}</dd></div>{% endif %}
+						{%- if page.duration and page.duration != "" %}<div><dt>Written</dt><dd>{{ page.duration | escape }}</dd></div>{% endif %}
+					</dl>
+					{%- if tags_text != "" %}
+					<ul class="project-tags writing-tags" aria-label="Themes">
+						{%- for tag in page.tags %}{% if tag and tag != "" %}
+						<li>{{ tag | escape }}</li>
+						{%- endif %}{% endfor %}
+					</ul>
+					{%- endif %}
+					{%- if links_text != "" %}
+					<ul class="actions writing-links">
+						{%- for link in page.links %}{% if link.url and link.url != "" %}
+						<li><a class="button{% if forloop.first %} primary{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a></li>{% endif %}
+						{%- endfor %}
+					</ul>
+					{%- endif %}
+				</div>
+			</div>
+
+			<!-- Synopsis -->
+			<section class="writing-section" aria-labelledby="writing-synopsis-title">
+				<h2 id="writing-synopsis-title" class="project-section-title">Synopsis</h2>
+				{%- assign synopsis = content | strip %}
+				{%- if synopsis != "" %}
+				<div class="writing-synopsis">{{ synopsis }}</div>
+				{%- else %}
+				<p class="project-empty">The synopsis for this work is coming soon.</p>
+				{%- endif %}
+			</section>
+
+			{%- if excerpt_text != "" %}
+			<!-- Excerpt -->
+			<section class="writing-section" aria-labelledby="writing-excerpt-title">
+				<h2 id="writing-excerpt-title" class="project-section-title">{{ page.excerpt_title | default: "Excerpt" | escape }}</h2>
+				<div class="writing-excerpt">{{ excerpt_text | markdownify }}</div>
+			</section>
+			{%- endif %}
+
+			<!-- More writing -->
+			{%- assign other_works = site.writing | sort: "order" | where_exp: "item", "item.url != page.url" -%}
+			{%- if other_works.size > 0 %}
+			<section class="writing-section" aria-labelledby="writing-more-title">
+				<h2 id="writing-more-title" class="project-section-title">More of my writing</h2>
+				<div class="writing-more-grid">
+					{%- for item in other_works limit: 4 %}
+					<a class="writing-more-card" href="{{ item.url | relative_url }}">
+						{% include writing-cover.html work=item class="writing-book writing-book--small" %}
+						<span class="writing-more-title">{{ item.title | escape }}</span>
+						{%- if item.type and item.type != "" %}<span class="writing-more-meta">{{ item.type | escape }}</span>{% endif %}
+					</a>
+					{%- endfor %}
+				</div>
+			</section>
+			{%- endif %}
+		</div>
+	</article>
+</div>

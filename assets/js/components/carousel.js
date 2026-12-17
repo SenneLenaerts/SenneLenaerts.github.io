@@ -11,8 +11,11 @@
 		</div>
 
 	Options, as attributes on the carousel:
-		data-carousel-interval="20000"  autoplay delay in ms; waits for a slide's video to finish
+		data-carousel-interval="20000"  autoplay delay in ms; videos don't hold up the next slide
 		data-carousel-preview           also show the previous and next slide beside the current one
+
+	While moving, the carousel gets data-direction="next" or "previous" for CSS
+	animations (not set on first load, so the first slide doesn't animate in).
 
 	Videos with the class .carousel-video play only while their slide is showing.
 	Autoplay and video playback stay off for visitors who prefer reduced motion.
@@ -79,27 +82,15 @@
 			if (document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement))
 				return;
 
-			var delay = interval;
-			var activeSlide = slides[index];
-			var video = activeSlide.querySelector('.carousel-video');
-
-			// Let a slide's video play to the end before moving on.
-			if (video) {
-				if (isFinite(video.duration) && video.duration > 0)
-					delay = Math.max(delay, (video.duration + 1) * 1000);
-				else
-					video.addEventListener('loadedmetadata', function() {
-						if (slides[index] === activeSlide)
-							startAutoplay();
-					}, { once: true });
-			}
-
+			// Move on after the interval, even if a slide's video is still playing.
 			autoplayTimer = window.setTimeout(function() {
 				goTo(index + 1);
-			}, delay);
+			}, interval);
 		};
 
 		var goTo = function(newIndex) {
+			// Which way we're moving, so CSS can animate the change (data-direction).
+			carousel.setAttribute('data-direction', newIndex < index ? 'previous' : 'next');
 			index = (newIndex + total) % total;
 			showSlide();
 			startAutoplay();

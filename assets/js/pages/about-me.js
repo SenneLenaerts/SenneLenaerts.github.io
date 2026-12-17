@@ -25,6 +25,12 @@
 
 				$gameTiles.attr('aria-expanded', 'false');
 
+				// Back to the "choose a game" prompt (shown beside the grid on wide screens).
+				$detailTitle.text('Choose a game');
+				$detailMaker.text('');
+				$detailOpinion.text('');
+				$selectedTile = $();
+
 			};
 
 			$gameTiles.on('click', function() {

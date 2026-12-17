@@ -2,6 +2,8 @@
 <html lang="{{ site.lang | default: 'en' }}">
 	<head>
 		{%- assign page_title = page.title | default: site.title -%}
+		{%- comment -%} Added to every CSS/JS link so browsers load the new files after each deploy instead of an old cached copy. {%- endcomment -%}
+		{%- assign v = site.time | date: '%s' | prepend: '?v=' -%}
 		{%- assign page_description = page.description | default: site.description -%}
 		{%- assign page_image = page.og_image | default: page.thumbnail | default: site.og_image -%}
 		<title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}Portfolio | {{ site.title }}{% endif %}</title>
@@ -17,11 +19,12 @@
 		<meta property="og:url" content="{{ page.url | absolute_url }}" />
 		<meta property="og:type" content="website" />
 
-		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}{{ v }}" />
+		<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}{{ v }}" />
 		{%- for stylesheet in page.styles %}
-		<link rel="stylesheet" href="{{ stylesheet | prepend: '/assets/css/' | append: '.css' | relative_url }}" />
+		<link rel="stylesheet" href="{{ stylesheet | prepend: '/assets/css/' | append: '.css' | relative_url }}{{ v }}" />
 		{%- endfor %}
-		<noscript><link rel="stylesheet" href="{{ '/assets/css/noscript.css' | relative_url }}" /></noscript>
+		<noscript><link rel="stylesheet" href="{{ '/assets/css/noscript.css' | relative_url }}{{ v }}" /></noscript>
 	</head>
 
 	<body class="is-preload">
@@ -33,16 +36,16 @@
 			{% include site-footer.html %}
 		</div>
 
-		<script src="{{ '/assets/js/jquery.min.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/jquery.scrolly.min.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/jquery.scrollex.min.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/browser.min.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/breakpoints.min.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/util.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-		<script src="{{ '/assets/js/components/media.js' | relative_url }}"></script>
+		<script src="{{ '/assets/js/jquery.min.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/jquery.scrolly.min.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/jquery.scrollex.min.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/browser.min.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/breakpoints.min.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/util.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/main.js' | relative_url }}{{ v }}"></script>
+		<script src="{{ '/assets/js/components/media.js' | relative_url }}{{ v }}"></script>
 		{%- for script in page.scripts %}
-		<script src="{{ script | prepend: '/assets/js/' | append: '.js' | relative_url }}"></script>
+		<script src="{{ script | prepend: '/assets/js/' | append: '.js' | relative_url }}{{ v }}"></script>
 		{%- endfor %}
 	</body>
 </html>

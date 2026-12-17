@@ -46,7 +46,8 @@ collections:
     output: true
     permalink: /projects/:name/
   writing:
-    output: false
+    output: true
+    permalink: /writing/:name/
 
 defaults:
   - scope:
@@ -62,6 +63,14 @@ defaults:
         - pages/project
       scripts:
         - components/showcase
+  - scope:
+      type: writing
+    values:
+      layout: writing
+      styles:
+        - components/showcase
+        - pages/project
+        - pages/writing-work
 
 plugins:
   - jekyll-redirect-from

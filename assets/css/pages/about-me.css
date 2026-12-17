@@ -1,7 +1,7 @@
 /* One content width for the whole About page: the intro, the interest picker
    and every interest panel line up. Change it here. */
 #main {
-	--about-width: 72em;
+	--about-width: 60em;
 }
 
 /* Less space at the screen edges than other pages, so the content can be wider. */
@@ -47,11 +47,15 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 	border-radius: 0.5em;
 }
 
-/* Gaming 3x3: the grid fills its box. Tiles are landscape; to change their
-   shape, change --gaming-tile-ratio (images are cropped to fit, from the centre).
-   Best image size for 16 / 9: 1280 x 720 (or 640 x 360). */
+/* Gaming 3x3. With no game picked the grid fills the box with wide tiles;
+   once a game is picked the tiles turn square on the left and the details
+   show on the right. Images are cropped from the centre to fit. */
 .gaming-showcase {
 	--gaming-tile-ratio: 16 / 9;
+}
+
+.gaming-showcase-content.is-detail-open {
+	--gaming-tile-ratio: 1;
 }
 
 .gaming-gallery {
@@ -100,7 +104,7 @@ box-shadow: 0 1.25em 3em var(--color-panel-shadow);
 .gaming-gallery-title {
 	width: max-content;
 	max-width: 100%;
-	margin: 1.5em auto 0;
+	margin: 0 auto 1.5em;
 	text-align: center;
 }
 
@@ -679,4 +683,21 @@ margin-bottom: 0;
 	.interest-card-tagline {
 		transition: none;
 	}
+}
+
+
+/* The selected game gets the same gold border as the selected interest card. */
+.gaming-tile[aria-expanded="true"],
+.gaming-tile[aria-expanded="true"]:hover {
+	border-color: var(--color-carousel-accent);
+	box-shadow: 0 0 0 1px var(--color-carousel-accent);
+}
+
+.gaming-tile[aria-expanded="true"] img {
+	opacity: 1;
+	transform: none;
+}
+
+.gaming-item:has(.gaming-tile[aria-expanded="true"]) .gaming-game-title {
+	color: var(--color-button-hover);
 }

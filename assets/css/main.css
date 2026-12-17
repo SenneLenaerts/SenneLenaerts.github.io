@@ -4,7 +4,6 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-@import url(theme.css);
 @import url(fontawesome-all.min.css);
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,600,600italic");
 
@@ -370,7 +369,10 @@ select,
 textarea {
 		color: var(--color-text-primary);
 		font-family: "Source Sans Pro", Helvetica, sans-serif;
-		font-size: 17pt;
+		/* Base text size; almost every size and width on the site is in em, so
+		   these values scale the whole layout. Smaller than the template's
+		   17pt / 14pt so pages stay compact on large screens. */
+		font-size: 14pt;
 		font-weight: 300;
 		letter-spacing: 0.025em;
 		line-height: 1.65;
@@ -380,7 +382,7 @@ body,
 input,
 select,
 textarea {
-				font-size: 14pt;
+				font-size: 12.5pt;
 			}
 }
 @media screen and (max-width: 1280px) {

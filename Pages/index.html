@@ -20,12 +20,12 @@ scripts:
 <section id="banner" class="major">
 	<div class="inner">
 		{%- if featured_items.size > 0 %}
-		<div class="carousel carousel--featured" data-carousel data-carousel-interval="20000" aria-label="Featured work">
+		<div class="carousel carousel--featured" data-carousel data-carousel-interval="4000" aria-label="Featured work">
 			<div class="carousel-track">
 				{%- for item in featured_items %}
 				{%- if item.collection == "writing" %}
 					{%- assign item_type = item.type | default: "Writing" %}
-					{%- assign item_url = "/writing/" | append: "#written-works" %}
+					{%- assign item_url = item.url %}
 					{%- assign item_media = item.cover %}
 				{%- else %}
 					{%- assign item_type = item.kind | capitalize %}

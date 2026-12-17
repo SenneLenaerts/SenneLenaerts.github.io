@@ -1,0 +1,12 @@
+{%- comment -%}
+	A written work's cover: the `cover` image, or a book-style placeholder with
+	the title when there is none. Parameters: work, class.
+{%- endcomment -%}
+<span class="{{ include.class }}">
+	{%- if include.work.cover and include.work.cover != "" %}
+	<img src="{{ include.work.cover | relative_url }}" alt="{{ include.work.cover_alt | default: include.work.title | prepend: 'Cover of ' | escape }}" />
+	{%- else %}
+	<span class="icon solid fa-book-open" aria-hidden="true"></span>
+	<span>{{ include.work.title | escape }}</span>
+	{%- endif %}
+</span>

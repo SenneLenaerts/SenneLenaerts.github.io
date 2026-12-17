@@ -1,12 +1,31 @@
 ---
-title: "Where The Path Leads"
-type: "Writing"
-status: in_progress
-duration: "2024 - Now"
-order: 1
-summary: "Where The Path Leads is a book series set in a world at the end of an age, as it stands on the threshold of the next. Following the journey of Samuel through these changing times."
-featured: true
-featured_order: 3
+# Heading
+title: "Where The Path Leads"  # needed
+type: "Writing"                   # needed: small label, e.g. Novel, Book series, Short story
+status: in_progress               # needed: in_progress, completed or on_hold
+order: 1                         # optional: lower numbers show first
+
+# Details
+summary: "Where The Path Leads is a book series set in a world at the end of an age, as it stands on the threshold of the next. Following the journey of Samuel through these changing times."  # needed: the logline under the title, also used on the home carousel
+genre:                            # recommended: e.g. Fantasy, Sci-fi, Literary fiction
+series:                           # optional: where this sits in a series, e.g. Book 1
+audience:                         # optional: e.g. Adult, Young adult
+word_count:                       # optional: e.g. About 80,000 words
+duration: "2024 - Now"              # recommended: when you wrote it
+tags:                             # optional: themes, shown as chips
+links:                            # optional: buttons, e.g. - label: "Read chapter 1" / url: "https://..."
+
+# Cover (files in ContentFiles/)
+cover:                            # optional: portrait image, about 2:3; a styled placeholder shows otherwise
+cover_alt:                        # optional: describes the cover image
+
+# Excerpt
+excerpt_title:                    # optional: heading above the excerpt, default "Excerpt"
+excerpt_text:                     # optional: a passage from the work (see _template.md)
+
+# Home page carousel
+featured: true                    # optional: true shows it on the home page
+featured_order: 3                 # optional: position in the home carousel
 ---
 
 Where The Path Leads is a book series set in a world at the end of an age, as it stands on the threshold of the next.

@@ -702,3 +702,47 @@ body.is-preload #banner > .inner {
 		padding: 3em 1.5em 5em;
 	}
 }
+
+/* Slide change animation: the new slide's picture slides and fades in from the
+   side it comes from, then its text rises in, one line after another.
+   data-direction is set by carousel.js only when the slide changes. */
+.carousel--featured[data-direction] .carousel-slide.is-current::before,
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-media {
+	animation: carousel-media-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.carousel--featured[data-direction="previous"] .carousel-slide.is-current::before,
+.carousel--featured[data-direction="previous"] .carousel-slide.is-current .carousel-media {
+	animation-name: carousel-media-in-previous;
+}
+
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-title,
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-meta,
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-description,
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-more {
+	animation: carousel-text-in 0.6s ease-out both;
+}
+
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-title { animation-delay: 0.15s; }
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-meta { animation-delay: 0.25s; }
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-description { animation-delay: 0.35s; }
+.carousel--featured[data-direction] .carousel-slide.is-current .carousel-more { animation-delay: 0.45s; }
+
+@keyframes carousel-media-in {
+	from { opacity: 0; transform: translateX(6%) scale(1.06); }
+}
+
+@keyframes carousel-media-in-previous {
+	from { opacity: 0; transform: translateX(-6%) scale(1.06); }
+}
+
+@keyframes carousel-text-in {
+	from { opacity: 0; transform: translateY(1em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.carousel--featured .carousel-slide *,
+	.carousel--featured .carousel-slide::before {
+		animation: none !important;
+	}
+}
